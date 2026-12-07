@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSK2 · Học từ vựng — Bài 1–15</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.0/dist/hanzi-writer.min.js"></script>
+<style>
+:root{
+  --do:#C8102E; --do-dam:#8E0B20; --do-nhat:#E8394F;
+  --vang:#FFFDF3; --vang-dam:#FBEDBC; --vang-sang:#FFFCEC;
+  --muc:#3A2410; --muc-nhat:#7A6249; --vien:#F0E6CB; --xanh:#2E7D52;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Be Vietnam Pro','Noto Sans SC',system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(200,16,46,.05), transparent 40%),
+    radial-gradient(circle at 88% 92%, rgba(200,16,46,.05), transparent 40%),
+    var(--vang);
+  color:var(--muc);min-height:100vh;padding-bottom:60px;-webkit-tap-highlight-color:transparent;
+}
+.han{font-family:'Noto Sans SC','Microsoft YaHei',serif}
+
+header{
+  background:linear-gradient(135deg,var(--do) 0%,var(--do-dam) 100%);
+  color:#fff;padding:26px 20px 20px;text-align:center;
+  border-bottom:5px solid var(--vang-dam);position:relative;overflow:hidden;
+}
+header::after{
+  content:"旅游 礼物 生日 篮球 考试 地铁 咖啡 机场 新年 过年";
+  position:absolute;inset:0;font-family:'Noto Sans SC',serif;font-size:60px;
+  opacity:.06;white-space:nowrap;pointer-events:none;letter-spacing:14px;line-height:90px;
+}
+header h1{font-size:clamp(20px,4.5vw,30px);font-weight:700;position:relative}
+header p{opacity:.9;margin-top:5px;font-size:14px;position:relative}
+
+nav{
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  padding:16px 12px 6px;position:sticky;top:0;z-index:50;
+  background:linear-gradient(var(--vang) 78%,transparent);
+}
+.tab{
+  border:2px solid var(--do);background:#fff;color:var(--do);
+  font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;
+  padding:9px 18px;border-radius:30px;transition:.18s;box-shadow:0 2px 0 rgba(142,11,32,.2);
+}
+.tab:hover{background:var(--vang-sang)}
+.tab.on{background:var(--do);color:#fff;box-shadow:0 2px 0 var(--do-dam)}
+
+.wrap{max-width:960px;margin:0 auto;padding:10px 16px}
+.panel{display:none;animation:fade .3s}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---- chọn bài ---- */
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 6px}
+.chip{
+  font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:.15s;
+  padding:8px 13px;border-radius:14px;border:2px solid var(--vien);
+  background:#fff;color:var(--muc-nhat);box-shadow:0 2px 0 rgba(200,16,46,.07);
+}
+.chip:hover{border-color:var(--do);color:var(--do)}
+.chip.on{background:var(--do);border-color:var(--do);color:#fff;box-shadow:0 2px 0 var(--do-dam)}
+.chip small{display:block;font-size:10.5px;font-weight:500;opacity:.85;margin-top:2px;
+  max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ten-bai{
+  text-align:center;font-size:15px;font-weight:700;color:var(--do);margin:6px 0 12px;
+}
+.bar{
+  display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+  background:#fff;border:2px solid var(--vien);border-radius:16px;
+  padding:12px 14px;margin:6px 0 18px;box-shadow:0 3px 0 rgba(200,16,46,.08);
+}
+.btn{
+  font-family:inherit;font-size:14px;font-weight:600;border-radius:10px;cursor:pointer;
+  padding:8px 14px;border:2px solid var(--do);background:#fff;color:var(--do);transition:.15s;
+}
+.btn:hover{background:var(--do);color:#fff}
+.btn.chinh{background:var(--do);color:#fff}
+.btn.chinh:hover{background:var(--do-dam);border-color:var(--do-dam)}
+.btn:active{transform:translateY(1px)}
+.dem{font-size:13px;font-weight:700;color:var(--do);background:var(--vang-sang);
+  border:2px dashed var(--vang-dam);padding:6px 12px;border-radius:10px}
+
+/* ---- THẺ GHI NHỚ ---- */
+.the-khung{perspective:1800px;max-width:620px;margin:0 auto}
+.the{position:relative;width:100%;min-height:760px;
+  transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,.2,.2,1);cursor:pointer}
+.the.lat{transform:rotateY(180deg)}
+.mat{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:22px;padding:20px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;overflow:auto;
+}
+.mat-truoc{background:linear-gradient(150deg,#fff 0%,var(--vang-sang) 100%);
+  border:3px solid var(--do);box-shadow:0 8px 0 rgba(200,16,46,.18)}
+.mat-truoc .chu{font-size:clamp(92px,25vw,200px);font-weight:700;color:var(--do);line-height:1.1}
+.mat-truoc .chu.viet{
+  font-size:clamp(30px,7vw,54px);font-weight:700;color:var(--do-dam);
+  line-height:1.35;padding:0 12px;
+}
+.mat-sau.viet-mode .chu-nho{font-size:clamp(64px,16vw,96px)}
+.mat-sau.viet-mode .pinyin{font-size:clamp(26px,7vw,36px)}
+.mat-truoc .goi{margin-top:28px;font-size:13px;color:var(--muc-nhat)}
+.badge{position:absolute;top:14px;left:16px;background:var(--do);color:#fff;
+  font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px}
+.mat-sau{
+  transform:rotateY(180deg);
+  background:linear-gradient(150deg,var(--do) 0%,var(--do-dam) 100%);
+  border:3px solid var(--vang-dam);box-shadow:0 8px 0 rgba(142,11,32,.3);color:#fff;
+  justify-content:flex-start;padding-top:24px;
+}
+.mat-sau .chu-nho{font-size:clamp(48px,12vw,66px);font-weight:700;line-height:1.15}
+.mat-sau .pinyin{font-size:clamp(24px,6vw,32px);font-weight:600;color:#FFF8DC;margin-top:6px}
+.mat-sau .nghia{font-size:20px;margin-top:10px;background:rgba(255,255,255,.14);
+  padding:8px 18px;border-radius:12px;max-width:100%}
+.loai{font-size:12px;opacity:.85;margin-top:6px;font-style:italic}
+.vidu{
+  background:#fff;border:2px solid var(--vang-dam);color:var(--muc);
+  border-radius:14px;padding:12px 14px;margin-top:12px;cursor:pointer;
+  width:100%;transition:.15s;text-align:center;
+}
+.vidu:hover{background:var(--vang-sang)}
+.vidu .nhan{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  font-weight:700;color:var(--muc-nhat)}
+.vidu .vd-zh{font-family:'Noto Sans SC',serif;font-size:clamp(20px,5vw,27px);
+  font-weight:700;line-height:1.55;margin:3px 0;color:#1A1A1A}
+.vidu .vd-py{font-size:14px;color:#4A4A4A;font-style:italic;line-height:1.4}
+.vidu .vd-vi{font-size:13px;color:#333;margin-top:3px}
+.net-khung{
+  background:#fff;border-radius:14px;margin-top:16px;padding:12px;
+  display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;min-height:186px;
+}
+.o-net{width:168px;height:168px;border:1px dashed #E8DCBE;border-radius:12px;background:#fff}
+.hang-nut{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.nut-nho{background:var(--vang-dam);color:var(--do-dam);border:none;border-radius:24px;
+  padding:9px 16px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+.nut-nho:hover{background:#fff}
+.dieu-huong{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:20px;flex-wrap:wrap}
+.tron{width:52px;height:52px;border-radius:50%;border:3px solid var(--do);background:#fff;
+  color:var(--do);font-size:22px;cursor:pointer;transition:.15s;box-shadow:0 3px 0 rgba(200,16,46,.25)}
+.tron:hover{background:var(--do);color:#fff}
+.thanh{height:9px;background:#fff;border:2px solid var(--vien);border-radius:20px;
+  max-width:620px;margin:16px auto 0;overflow:hidden}
+.thanh i{display:block;height:100%;background:linear-gradient(90deg,var(--do-nhat),var(--do));transition:.3s}
+
+/* ---- NGHE & VIẾT ---- */
+.the-nghe{max-width:580px;margin:0 auto;background:#fff;border:3px solid var(--do);
+  border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 8px 0 rgba(200,16,46,.15)}
+.loa{width:130px;height:130px;border-radius:50%;font-size:52px;cursor:pointer;
+  border:4px solid var(--vang-dam);color:#fff;
+  background:linear-gradient(140deg,var(--do) 0%,var(--do-dam) 100%);
+  box-shadow:0 6px 0 rgba(142,11,32,.28);transition:transform .15s}
+.loa:hover{transform:scale(1.05)}
+.loa:active{transform:translateY(3px)}
+.loa.keu{animation:song .9s ease-out}
+@keyframes song{
+  0%{box-shadow:0 6px 0 rgba(142,11,32,.28),0 0 0 0 rgba(200,16,46,.45)}
+  100%{box-shadow:0 6px 0 rgba(142,11,32,.28),0 0 0 40px rgba(200,16,46,0)}
+}
+.goi-y{min-height:26px;font-size:15px;font-weight:600;color:var(--muc-nhat);margin:12px 0 2px}
+.o-nhap{text-align:left;margin-top:14px}
+.o-nhap label{display:block;font-size:12px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:var(--muc-nhat);margin-bottom:5px}
+.nhap{width:100%;font-family:inherit;font-size:24px;font-weight:600;text-align:center;
+  padding:12px;border:2px solid var(--vien);border-radius:12px;
+  background:var(--vang-sang);color:var(--do);transition:.15s}
+.nhap.han{font-family:'Noto Sans SC','Microsoft YaHei',serif;font-size:34px}
+.nhap::placeholder{font-size:15px;font-weight:500;color:#cbbd9c;font-family:'Be Vietnam Pro',sans-serif}
+.nhap:focus{outline:none;border-color:var(--do);background:#fff}
+.nhap.dung{border-color:var(--xanh);color:var(--xanh);background:#EAF7EF}
+.nhap.sai{border-color:var(--do);background:#FDE8EA;animation:rung .3s}
+@keyframes rung{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ket-qua{margin-top:14px;font-size:15px;font-weight:700;min-height:22px;line-height:1.8}
+.ket-qua.ok{color:var(--xanh)}
+.ket-qua.no{color:var(--do)}
+.ket-qua .han{font-size:26px}
+.tiep-to{width:100%;margin-top:14px;font-size:17px;padding:14px;border-radius:14px}
+.diem{text-align:center;font-size:15px;font-weight:700;color:var(--do);
+  background:#fff;border:3px solid var(--vang-dam);border-radius:14px;
+  padding:12px;margin:16px auto 0;max-width:580px}
+
+/* ---- HỘI THOẠI ---- */
+.ht{background:#fff;border:2px solid var(--vien);border-radius:18px;
+  padding:16px;margin-bottom:18px;box-shadow:0 3px 0 rgba(200,16,46,.08)}
+.ht h3{font-size:16px;color:var(--do);margin-bottom:4px}
+.ht .mo-ta{font-size:13px;color:var(--muc-nhat);margin-bottom:12px}
+.ht-nut{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.dong{
+  display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;
+  background:var(--vang-sang);border:2px solid transparent;margin-bottom:10px;cursor:pointer;transition:.15s;
+}
+.dong:hover{border-color:var(--vang-dam)}
+.dong.dang{border-color:var(--do);background:#fff;box-shadow:0 3px 0 rgba(200,16,46,.15)}
+.vai{
+  flex:0 0 auto;min-width:74px;text-align:center;font-size:12px;font-weight:700;
+  background:var(--do);color:#fff;border-radius:12px;padding:8px 6px;line-height:1.35;
+}
+.vai span{display:block;font-family:'Noto Sans SC',serif;font-size:14px}
+.loi{flex:1;min-width:0}
+.loi .py{font-size:14px;color:var(--muc-nhat);font-style:italic}
+.loi .zh{font-size:clamp(24px,5.5vw,32px);font-weight:700;color:var(--do);line-height:1.5;margin:2px 0}
+.loi .vi{font-size:14px;color:var(--muc-nhat)}
+.an-py .py,.an-vi .vi{display:none}
+.ghi-am{background:var(--vang-sang);border:2px dashed var(--vang-dam);border-radius:14px;
+  padding:12px;margin-top:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ghi-am .tt{font-size:13px;font-weight:600;color:var(--muc-nhat)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--do);
+  margin-right:6px;animation:chop 1s infinite}
+@keyframes chop{50%{opacity:.2}}
+audio{height:38px;max-width:100%}
+footer{text-align:center;font-size:12px;color:var(--muc-nhat);padding:26px 16px 0}
+@media(max-width:620px){
+  .the{min-height:700px}
+  .o-net{width:132px;height:132px}
+  .vai{min-width:62px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>汉语学习 · Học tiếng Trung HSK 2</h1>
+  <p>Bài 1–15 · 208 từ vựng · 44 đoạn hội thoại · 15 bài đọc hiểu</p>
+</header>
+
+<nav>
+  <button class="tab on" data-p="flash">🀄 Thẻ ghi nhớ</button>
+  <button class="tab" data-p="nghe">🎧 Nghe &amp; viết</button>
+  <button class="tab" data-p="ht">💬 Hội thoại bài khoá</button>
+</nav>
+
+<div class="wrap">
+
+  <!-- ============ THẺ GHI NHỚ ============ -->
+  <section class="panel on" id="flash">
+    <div class="chips" id="chipFlash"></div>
+    <div class="ten-bai" id="tenFlash"></div>
+    <div class="bar">
+      <button class="btn chinh" id="doiChieu">🔁 Mặt trước: 汉字</button>
+      <button class="btn" id="tron">🔀 Xáo trộn</button>
+      <span class="dem" id="demThe">1 / 1</span>
+    </div>
+
+    <div class="the-khung">
+      <div class="the" id="the">
+        <div class="mat mat-truoc">
+          <span class="badge" id="badgeBai">Bài 1</span>
+          <div class="chu han" id="chuTruoc">你好</div>
+          <div class="goi">👆 Bấm vào thẻ để xem đáp án</div>
+        </div>
+        <div class="mat mat-sau">
+          <div class="chu-nho han" id="chuSau">你好</div>
+          <div class="pinyin" id="pinyin">nǐ hǎo</div>
+          <div class="nghia" id="nghia">xin chào</div>
+          <div class="loai" id="loai"></div>
+          <div class="net-khung" id="netKhung"></div>
+          <div class="vidu" id="vidu"></div>
+          <div class="hang-nut">
+            <button class="nut-nho" id="ntDoc">🔊 Đọc từ</button>
+            <button class="nut-nho" id="ntNet">✍️ Viết lại nét</button>
+            <button class="nut-nho" id="ntCham">🐢 Đọc chậm</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="thanh"><i id="thanhTien" style="width:0%"></i></div>
+    <div class="dieu-huong">
+      <button class="tron" id="truoc">‹</button>
+      <button class="btn chinh" id="lat">🔄 Lật thẻ</button>
+      <button class="tron" id="sau">›</button>
+    </div>
+  </section>
+
+  <!-- ============ NGHE & VIẾT ============ -->
+  <section class="panel" id="nghe">
+    <div class="chips" id="chipNghe"></div>
+    <div class="ten-bai" id="tenNghe"></div>
+    <div class="bar">
+      <button class="btn" id="ngheTron">🔀 Xáo trộn</button>
+      <span class="dem" id="ngheDem">1 / 1</span>
+    </div>
+
+    <div class="the-nghe">
+      <button class="loa" id="ngheLoa" title="Bấm để nghe lại (đọc 2 lần)">🔊</button>
+      <div class="hang-nut">
+        <button class="nut-nho" id="ngheCham">🐢 Đọc thật chậm</button>
+        <button class="nut-nho" id="ngheGoi">💡 Gợi ý nghĩa</button>
+      </div>
+      <div class="goi-y" id="ngheGoiY"></div>
+
+      <div class="o-nhap">
+        <label>Chữ Hán · 汉字</label>
+        <input id="inHan" class="nhap han" autocomplete="off" spellcheck="false" placeholder="gõ chữ Hán…">
+      </div>
+      <div class="o-nhap">
+        <label>Phiên âm · pīnyīn</label>
+        <input id="inPy" class="nhap" autocomplete="off" spellcheck="false" placeholder="ví dụ: ni hao (không cần dấu)">
+      </div>
+
+      <div class="hang-nut" style="margin-top:18px">
+        <button class="btn chinh" id="ngheKt">✅ Kiểm tra</button>
+        <button class="btn" id="ngheDa">👁️ Xem đáp án</button>
+      </div>
+      <button class="btn chinh tiep-to" id="ngheTiep">▶ Tiếp tục — từ tiếp theo</button>
+      <div class="ket-qua" id="ngheKq"></div>
+    </div>
+
+    <div class="thanh"><i id="ngheThanh" style="width:0%"></i></div>
+    <div class="diem" id="ngheDiem">✅ Đúng: 0 &nbsp;·&nbsp; ❌ Sai: 0</div>
+  </section>
+
+  <!-- ============ HỘI THOẠI ============ -->
+  <section class="panel" id="ht">
+    <div class="chips" id="chipHt"></div>
+    <div class="ten-bai" id="tenHt"></div>
+    <div class="bar">
+      <button class="btn" id="anPy">👁️ Ẩn phiên âm</button>
+      <button class="btn" id="anVi">🇻🇳 Ẩn nghĩa tiếng Việt</button>
+      <button class="btn" id="dungHet">⏹ Dừng đọc</button>
+    </div>
+    <div id="dsHt"></div>
+  </section>
+
+</div>
+
+<footer>Tài liệu tự học HSK 2 · Giáo trình Nhất Ngôn · Nét chữ do thư viện HanziWriter dựng · Ghi âm lưu ngay trên máy bạn, không gửi đi đâu</footer>
+
+<script>
+/* ==================== DỮ LIỆU HSK 2 · BÀI 1–15 ==================== */
+const DATA = {"1": {"ten": "Bài 1 · 她请我们吃了北京烤鸭", "tu": [{"h": "就", "p": "jiù", "n": "chính (là), thì", "l": "phó từ"}, {"h": "给", "p": "gěi", "n": "cho", "l": "giới từ"}, {"h": "让", "p": "ràng", "n": "bảo, để, cho phép, nhờ", "l": "động từ"}, {"h": "接", "p": "jiē", "n": "đón", "l": "động từ"}, {"h": "次", "p": "cì", "n": "lần", "l": "lượng từ"}, {"h": "旅游", "p": "lǚyóu", "n": "du lịch", "l": "động từ"}, {"h": "帮忙", "p": "bāngmáng", "n": "giúp, giúp đỡ", "l": "động từ"}, {"h": "不好意思", "p": "bù hǎoyìsi", "n": "thật ngại quá, xin lỗi", "l": "—"}, {"h": "已经", "p": "yǐjīng", "n": "đã", "l": "phó từ"}, {"h": "那", "p": "nà", "n": "thế thì, vậy thì", "l": "liên từ"}, {"h": "介绍", "p": "jièshào", "n": "giới thiệu", "l": "động từ"}, {"h": "有时", "p": "yǒushí", "n": "có lúc, thỉnh thoảng", "l": "phó từ"}, {"h": "懂", "p": "dǒng", "n": "hiểu, biết", "l": "động từ"}, {"h": "意思", "p": "yìsi", "n": "ý, nghĩa", "l": "danh từ"}, {"h": "北京烤鸭", "p": "Běijīng kǎoyā", "n": "vịt quay Bắc Kinh", "l": "danh từ"}]}, "2": {"ten": "Bài 2 · 还是打车去北大吧", "tu": [{"h": "公交车", "p": "gōngjiāochē", "n": "xe buýt", "l": "danh từ"}, {"h": "但", "p": "dàn", "n": "nhưng, nhưng mà", "l": "liên từ"}, {"h": "车站", "p": "chēzhàn", "n": "bến xe, trạm xe", "l": "danh từ"}, {"h": "远", "p": "yuǎn", "n": "xa", "l": "tính từ"}, {"h": "打车", "p": "dǎchē", "n": "bắt xe, gọi taxi", "l": "động từ"}, {"h": "还是", "p": "háishi", "n": "vẫn nên là; hay là", "l": "phó từ"}, {"h": "啊", "p": "a", "n": "trợ từ cuối câu (cảm thán, đồng ý…)", "l": "trợ từ"}, {"h": "万", "p": "wàn", "n": "vạn (10.000)", "l": "số từ"}, {"h": "名", "p": "míng", "n": "lượng từ chỉ người; thứ hạng; tên", "l": "lượng từ / danh từ"}, {"h": "网上", "p": "wǎngshàng", "n": "trên mạng", "l": "danh từ"}, {"h": "外国", "p": "wàiguó", "n": "nước ngoài", "l": "danh từ"}, {"h": "间", "p": "jiān", "n": "lượng từ dùng cho phòng", "l": "lượng từ"}, {"h": "教室", "p": "jiàoshì", "n": "phòng học, lớp học", "l": "danh từ"}, {"h": "票", "p": "piào", "n": "vé", "l": "danh từ"}, {"h": "别", "p": "bié", "n": "đừng", "l": "phó từ"}, {"h": "过来", "p": "guòlái", "n": "qua đây, lại đây", "l": "động từ"}]}, "3": {"ten": "Bài 3 · 我想去西安旅游", "tu": [{"h": "回来", "p": "huílái", "n": "quay lại, trở về", "l": "động từ"}, {"h": "这么", "p": "zhème", "n": "như thế, như vậy", "l": "đại từ"}, {"h": "完", "p": "wán", "n": "xong, hết", "l": "động từ"}, {"h": "一起", "p": "yìqǐ", "n": "cùng nhau", "l": "phó từ"}, {"h": "出去", "p": "chūqù", "n": "ra ngoài", "l": "động từ"}, {"h": "洗", "p": "xǐ", "n": "rửa, giặt", "l": "động từ"}, {"h": "自己", "p": "zìjǐ", "n": "tự mình, bản thân", "l": "đại từ"}, {"h": "拿", "p": "ná", "n": "lấy, cầm", "l": "động từ"}, {"h": "手", "p": "shǒu", "n": "tay", "l": "danh từ"}, {"h": "为什么", "p": "wèi shénme", "n": "tại sao", "l": "đại từ"}, {"h": "不错", "p": "búcuò", "n": "không tệ, khá tốt", "l": "tính từ"}, {"h": "送", "p": "sòng", "n": "đưa (ai đi đâu); tặng (quà)", "l": "động từ"}, {"h": "回去", "p": "huíqù", "n": "quay trở về", "l": "động từ"}, {"h": "每", "p": "měi", "n": "mỗi", "l": "đại từ"}, {"h": "累", "p": "lèi", "n": "mệt", "l": "tính từ"}]}, "4": {"ten": "Bài 4 · 你穿红色的很好看", "tu": [{"h": "过", "p": "guo", "n": "đã từng", "l": "trợ từ"}, {"h": "商场", "p": "shāngchǎng", "n": "trung tâm thương mại", "l": "danh từ"}, {"h": "进去", "p": "jìnqù", "n": "đi vào", "l": "động từ"}, {"h": "条", "p": "tiáo", "n": "cái, con, chiếc", "l": "lượng từ"}, {"h": "裤子", "p": "kùzi", "n": "quần", "l": "danh từ"}, {"h": "白色", "p": "báisè", "n": "màu trắng", "l": "danh từ"}, {"h": "因为", "p": "yīnwèi", "n": "bởi vì", "l": "liên từ"}, {"h": "试", "p": "shì", "n": "thử", "l": "động từ"}, {"h": "红色", "p": "hóngsè", "n": "màu đỏ", "l": "danh từ"}, {"h": "所以", "p": "suǒyǐ", "n": "vì vậy, nên", "l": "liên từ"}, {"h": "书包", "p": "shūbāo", "n": "cặp sách", "l": "danh từ"}, {"h": "过去", "p": "guòqù", "n": "qua đó, đi qua", "l": "động từ"}, {"h": "绿色", "p": "lǜsè", "n": "màu xanh lá", "l": "danh từ"}, {"h": "黑色", "p": "hēisè", "n": "màu đen", "l": "danh từ"}, {"h": "更", "p": "gèng", "n": "hơn, càng", "l": "phó từ"}, {"h": "颜色", "p": "yánsè", "n": "màu sắc", "l": "danh từ"}]}, "5": {"ten": "Bài 5 · 第一次去中国朋友家", "tu": [{"h": "快", "p": "kuài", "n": "nhanh, mau lên", "l": "phó từ / tính từ"}, {"h": "下来", "p": "xiàlái", "n": "xuống đây", "l": "động từ"}, {"h": "上来", "p": "shànglái", "n": "lên đây", "l": "động từ"}, {"h": "上去", "p": "shàngqù", "n": "đi lên", "l": "động từ"}, {"h": "下面", "p": "xiàmiàn", "n": "phía dưới", "l": "danh từ"}, {"h": "等", "p": "děng", "n": "đợi, chờ", "l": "động từ"}, {"h": "一会儿", "p": "yíhuìr", "n": "một lát, lát nữa", "l": "num-m"}, {"h": "下去", "p": "xiàqù", "n": "đi xuống", "l": "động từ"}, {"h": "进来", "p": "jìnlái", "n": "vào đây", "l": "động từ"}, {"h": "爷爷", "p": "yéye", "n": "ông nội", "l": "danh từ"}, {"h": "奶奶", "p": "nǎinai", "n": "bà nội", "l": "danh từ"}, {"h": "礼物", "p": "lǐwù", "n": "món quà", "l": "danh từ"}, {"h": "准备", "p": "zhǔnbèi", "n": "chuẩn bị", "l": "động từ"}, {"h": "奶茶", "p": "nǎichá", "n": "trà sữa", "l": "danh từ"}, {"h": "跟", "p": "gēn", "n": "cùng, với", "l": "giới từ"}, {"h": "走", "p": "zǒu", "n": "đi (bộ)", "l": "động từ"}, {"h": "酒店", "p": "jiǔdiàn", "n": "khách sạn", "l": "danh từ"}]}, "6": {"ten": "Bài 6 · 小雪，生日快乐！", "tu": [{"h": "生日", "p": "shēngrì", "n": "sinh nhật", "l": "danh từ"}, {"h": "忘", "p": "wàng", "n": "quên", "l": "động từ"}, {"h": "画", "p": "huà", "n": "vẽ; bức tranh, bức vẽ", "l": "động từ / danh từ"}, {"h": "画笔", "p": "huàbǐ", "n": "bút màu, cọ vẽ", "l": "danh từ"}, {"h": "蛋糕", "p": "dàngāo", "n": "bánh kem, bánh ga tô", "l": "danh từ"}, {"h": "快乐", "p": "kuàilè", "n": "vui vẻ, hạnh phúc", "l": "tính từ"}, {"h": "打开", "p": "dǎkāi", "n": "mở", "l": "động từ"}, {"h": "长", "p": "cháng", "n": "dài", "l": "tính từ"}, {"h": "鱼", "p": "yú", "n": "cá", "l": "danh từ"}, {"h": "肉", "p": "ròu", "n": "thịt", "l": "danh từ"}, {"h": "过", "p": "guò", "n": "đón, trải qua (ngày lễ)", "l": "động từ"}, {"h": "地", "p": "de", "n": "trợ từ kết cấu", "l": "trợ từ"}, {"h": "床", "p": "chuáng", "n": "cái giường", "l": "danh từ"}, {"h": "舒服", "p": "shūfu", "n": "thoải mái, dễ chịu", "l": "tính từ"}]}, "7": {"ten": "Bài 7 · 他篮球打得很好", "tu": [{"h": "从", "p": "cóng", "n": "từ", "l": "giới từ"}, {"h": "往", "p": "wǎng", "n": "hướng tới, đi về phía", "l": "giới từ"}, {"h": "跑", "p": "pǎo", "n": "chạy", "l": "động từ"}, {"h": "打", "p": "dǎ", "n": "chơi, đánh", "l": "động từ"}, {"h": "篮球", "p": "lánqiú", "n": "bóng rổ", "l": "danh từ"}, {"h": "运动", "p": "yùndòng", "n": "vận động, thể thao", "l": "động từ / danh từ"}, {"h": "踢", "p": "tī", "n": "đá", "l": "động từ"}, {"h": "足球", "p": "zúqiú", "n": "bóng đá", "l": "danh từ"}, {"h": "球", "p": "qiú", "n": "bóng, quả bóng", "l": "danh từ"}, {"h": "得", "p": "de", "n": "trợ từ (nối V/Adj với bổ ngữ)", "l": "trợ từ"}, {"h": "跑步", "p": "pǎobù", "n": "chạy bộ", "l": "động từ"}, {"h": "游泳", "p": "yóuyǒng", "n": "bơi lội", "l": "động từ"}, {"h": "游", "p": "yóu", "n": "bơi", "l": "động từ"}, {"h": "爱好", "p": "àihào", "n": "sở thích; yêu thích", "l": "danh từ / động từ"}, {"h": "开始", "p": "kāishǐ", "n": "bắt đầu; sự bắt đầu", "l": "động từ / danh từ"}]}, "8": {"ten": "Bài 8 · 虽然你忘了，但是我记得", "tu": [{"h": "手表", "p": "shǒubiǎo", "n": "đồng hồ đeo tay", "l": "danh từ"}, {"h": "左边", "p": "zuǒbian", "n": "bên trái", "l": "danh từ"}, {"h": "比", "p": "bǐ", "n": "so với, hơn", "l": "giới từ"}, {"h": "右边", "p": "yòubian", "n": "bên phải", "l": "danh từ"}, {"h": "记得", "p": "jìde", "n": "nhớ", "l": "động từ"}, {"h": "爱情片", "p": "àiqíngpiàn", "n": "phim tình cảm", "l": "danh từ"}, {"h": "有意思", "p": "yǒu yìsi", "n": "thú vị, hay", "l": "tính từ"}, {"h": "点", "p": "diǎn", "n": "gọi (món)", "l": "động từ"}, {"h": "虽然", "p": "suīrán", "n": "mặc dù, tuy", "l": "liên từ"}, {"h": "但是", "p": "dànshì", "n": "nhưng", "l": "liên từ"}, {"h": "花", "p": "huā", "n": "tiêu, tốn (tiền, thời gian)", "l": "động từ"}, {"h": "妻子", "p": "qīzi", "n": "vợ", "l": "danh từ"}, {"h": "丈夫", "p": "zhàngfu", "n": "chồng", "l": "danh từ"}, {"h": "饭馆", "p": "fànguǎn", "n": "nhà hàng, quán ăn", "l": "danh từ"}]}, "9": {"ten": "Bài 9 · 我去买杯奶茶", "tu": [{"h": "坏", "p": "huài", "n": "xấu, hỏng", "l": "tính từ"}, {"h": "旁边", "p": "pángbiān", "n": "bên cạnh", "l": "danh từ"}, {"h": "男孩儿", "p": "nánháir", "n": "cậu bé, bé trai", "l": "danh từ"}, {"h": "这样", "p": "zhèyàng", "n": "như thế này, như vậy", "l": "đại từ"}, {"h": "个子", "p": "gèzi", "n": "vóc dáng, chiều cao", "l": "danh từ"}, {"h": "那么", "p": "nàme", "n": "như thế, như vậy; vậy thì", "l": "đại từ / liên từ"}, {"h": "高", "p": "gāo", "n": "cao", "l": "tính từ"}, {"h": "门口", "p": "ménkǒu", "n": "cửa, cổng ra vào", "l": "danh từ"}, {"h": "咖啡", "p": "kāfēi", "n": "cà phê", "l": "danh từ"}, {"h": "离", "p": "lí", "n": "cách (khoảng cách)", "l": "động từ"}, {"h": "近", "p": "jìn", "n": "gần", "l": "tính từ"}, {"h": "走路", "p": "zǒulù", "n": "đi bộ", "l": "động từ"}, {"h": "周", "p": "zhōu", "n": "tuần", "l": "danh từ"}]}, "10": {"ten": "Bài 10 · 就要考试了", "tu": [{"h": "开学", "p": "kāixué", "n": "khai giảng", "l": "động từ"}, {"h": "门", "p": "mén", "n": "cửa", "l": "danh từ"}, {"h": "后面", "p": "hòumiàn", "n": "phía sau", "l": "danh từ"}, {"h": "笔", "p": "bǐ", "n": "bút", "l": "danh từ"}, {"h": "帮", "p": "bāng", "n": "giúp", "l": "động từ"}, {"h": "考试", "p": "kǎoshì", "n": "kỳ thi; thi", "l": "danh từ / động từ"}, {"h": "词", "p": "cí", "n": "từ", "l": "danh từ"}, {"h": "本子", "p": "běnzi", "n": "quyển vở", "l": "danh từ"}, {"h": "错", "p": "cuò", "n": "sai", "l": "tính từ"}, {"h": "题", "p": "tí", "n": "câu hỏi, đề bài", "l": "danh từ"}, {"h": "还是", "p": "háishi", "n": "hay là", "l": "liên từ"}, {"h": "考", "p": "kǎo", "n": "thi", "l": "động từ"}, {"h": "快要", "p": "kuàiyào", "n": "sắp", "l": "phó từ"}]}, "11": {"ten": "Bài 11 · 我最喜欢吃中国菜", "tu": [{"h": "头", "p": "tóu", "n": "đầu", "l": "danh từ"}, {"h": "疼", "p": "téng", "n": "đau", "l": "tính từ"}, {"h": "经常", "p": "jīngcháng", "n": "thường xuyên", "l": "phó từ"}, {"h": "动", "p": "dòng", "n": "cử động, động đậy", "l": "động từ"}, {"h": "着", "p": "zhe", "n": "biểu thị trạng thái tiếp diễn", "l": "trợ từ"}, {"h": "路上", "p": "lùshang", "n": "trên đường", "l": "danh từ"}, {"h": "慢", "p": "màn", "n": "chậm", "l": "tính từ"}, {"h": "进", "p": "jìn", "n": "vào", "l": "động từ"}, {"h": "药", "p": "yào", "n": "thuốc", "l": "danh từ"}, {"h": "身体", "p": "shēntǐ", "n": "cơ thể, sức khỏe", "l": "danh từ"}, {"h": "时", "p": "shí", "n": "lúc, khi", "l": "danh từ"}, {"h": "最", "p": "zuì", "n": "nhất", "l": "phó từ"}]}, "12": {"ten": "Bài 12 · 这里比北京冷多了", "tu": [{"h": "事情", "p": "shìqing", "n": "sự việc, chuyện", "l": "danh từ"}, {"h": "晴", "p": "qíng", "n": "nắng, trời quang", "l": "tính từ"}, {"h": "正", "p": "zhèng", "n": "đang (hành động đang diễn ra)", "l": "phó từ"}, {"h": "外面", "p": "wàimiàn", "n": "bên ngoài", "l": "danh từ"}, {"h": "阴", "p": "yīn", "n": "trời có mây, âm u", "l": "tính từ"}, {"h": "从小", "p": "cóngxiǎo", "n": "từ nhỏ", "l": "phó từ"}, {"h": "地铁", "p": "dìtiě", "n": "tàu điện ngầm", "l": "danh từ"}, {"h": "楼", "p": "lóu", "n": "tòa nhà", "l": "danh từ"}, {"h": "站", "p": "zhàn", "n": "bến, trạm, ga", "l": "danh từ"}, {"h": "小时候", "p": "xiǎoshíhou", "n": "lúc nhỏ", "l": "danh từ"}, {"h": "好", "p": "hǎo", "n": "rất", "l": "phó từ"}]}, "13": {"ten": "Bài 13 · 我们爱上中文课", "tu": [{"h": "新年", "p": "xīnnián", "n": "năm mới", "l": "danh từ"}, {"h": "教", "p": "jiāo", "n": "dạy", "l": "động từ"}, {"h": "花", "p": "huā", "n": "hoa, bông hoa", "l": "danh từ"}, {"h": "希望", "p": "xīwàng", "n": "hi vọng, mong", "l": "động từ"}, {"h": "上面", "p": "shàngmiàn", "n": "phía trên, bên trên", "l": "danh từ"}, {"h": "洗手间", "p": "xǐshǒujiān", "n": "nhà vệ sinh", "l": "danh từ"}, {"h": "里面", "p": "lǐmiàn", "n": "bên trong", "l": "danh từ"}, {"h": "笔", "p": "bǐ", "n": "nét (chữ)", "l": "lượng từ"}, {"h": "可能", "p": "kěnéng", "n": "có lẽ, có thể", "l": "phó từ / động từ"}, {"h": "上网", "p": "shàngwǎng", "n": "lên mạng", "l": "động từ"}, {"h": "那样", "p": "nàyàng", "n": "như vậy, như thế", "l": "đại từ"}, {"h": "告诉", "p": "gàosu", "n": "nói cho, cho biết", "l": "động từ"}, {"h": "班", "p": "bān", "n": "lớp", "l": "danh từ"}]}, "14": {"ten": "Bài 14 · 一个人过年多没意思啊", "tu": [{"h": "站", "p": "zhàn", "n": "đứng", "l": "động từ"}, {"h": "包", "p": "bāo", "n": "túi, cặp", "l": "danh từ"}, {"h": "过年", "p": "guònián", "n": "đón Tết, ăn Tết", "l": "động từ"}, {"h": "没意思", "p": "méi yìsi", "n": "nhàm chán, buồn tẻ", "l": "cụm từ"}, {"h": "位", "p": "wèi", "n": "vị (kính trọng)", "l": "lượng từ"}, {"h": "前面", "p": "qiánmiàn", "n": "phía trước", "l": "danh từ"}, {"h": "房子", "p": "fángzi", "n": "căn nhà", "l": "danh từ"}, {"h": "小孩儿", "p": "xiǎoháir", "n": "trẻ con, con nhỏ", "l": "danh từ"}, {"h": "女孩儿", "p": "nǚháir", "n": "bé gái, cô gái", "l": "danh từ"}, {"h": "姓", "p": "xìng", "n": "họ (là)", "l": "động từ"}, {"h": "眼睛", "p": "yǎnjing", "n": "mắt", "l": "danh từ"}, {"h": "跳舞", "p": "tiàowǔ", "n": "nhảy, múa", "l": "động từ"}]}, "15": {"ten": "Bài 15 · 我想再去一次中国", "tu": [{"h": "姓名", "p": "xìngmíng", "n": "họ tên", "l": "danh từ"}, {"h": "出国", "p": "chūguó", "n": "ra nước ngoài, xuất ngoại", "l": "động từ"}, {"h": "门票", "p": "ménpiào", "n": "vé vào cửa", "l": "danh từ"}, {"h": "高中", "p": "gāozhōng", "n": "trường THPT (cấp 3)", "l": "danh từ"}, {"h": "出门", "p": "chūmén", "n": "ra khỏi nhà, đi ra ngoài", "l": "động từ"}, {"h": "路", "p": "lù", "n": "đường, con đường", "l": "danh từ"}, {"h": "颐和园", "p": "Yíhé Yuán", "n": "Di Hòa Viên", "l": "danh từ riêng"}, {"h": "机场", "p": "jīchǎng", "n": "sân bay", "l": "danh từ"}, {"h": "机票", "p": "jīpiào", "n": "vé máy bay", "l": "danh từ"}, {"h": "飞", "p": "fēi", "n": "bay", "l": "động từ"}, {"h": "好像", "p": "hǎoxiàng", "n": "hình như; giống như", "l": "phó từ / động từ"}, {"h": "鸟", "p": "niǎo", "n": "chim", "l": "danh từ"}]}};
+const HT = {"1": [{"ten": "Bài khoá 1", "loi": [["白家月", "请问，您是王一飞老师的姐姐吗？", "Qǐngwèn, nín shì Wáng Yīfēi lǎoshī de jiějie ma?", "Xin hỏi, chị có phải là chị gái của cô Vương Nhất Phi không ạ?"], ["王一雪", "是的，你们就是她的学生吧？", "Shì de, nǐmen jiù shì tā de xuésheng ba?", "Đúng vậy, các em chính là học sinh của cô ấy phải không?"], ["白家月", "对。我是白家月，她是安妮。", "Duì. Wǒ shì Bái Jiāyuè, tā shì Ānnī.", "Vâng. Em là Bạch Gia Nguyệt, bạn ấy là Annie."], ["王一雪", "你们好，我叫王一雪。一飞给我打电话了，让我来接你们。", "Nǐmen hǎo, wǒ jiào Wáng Yīxuě. Yīfēi gěi wǒ dǎ diànhuà le, ràng wǒ lái jiē nǐmen.", "Chào các em, chị tên là Vương Nhất Tuyết. Nhất Phi đã gọi điện cho chị, bảo chị đến đón các em."], ["白家月、安妮", "谢谢您。", "Xièxie nín.", "Cảm ơn chị ạ."], ["王一雪", "不客气。", "Bú kèqi.", "Không có gì."]]}, {"ten": "Bài khoá 2", "loi": [["王一雪", "你们是第一次来北京吗？", "Nǐmen shì dì-yī cì lái Běijīng ma?", "Các em là lần đầu tiên đến Bắc Kinh à?"], ["白家月", "是的，我们都是第一次来。", "Shì de, wǒmen dōu shì dì-yī cì lái.", "Vâng, bọn em đều là lần đầu đến ạ."], ["王一雪", "你们是来学中文的吗？", "Nǐmen shì lái xué Zhōngwén de ma?", "Các em đến để học tiếng Trung à?"], ["安妮", "不是，我们是来旅游的。", "Bú shì, wǒmen shì lái lǚyóu de.", "Không ạ, bọn em đến để du lịch."], ["王一雪", "我这几天都不忙，你们有事就找我。", "Wǒ zhè jǐ tiān dōu bù máng, nǐmen yǒu shì jiù zhǎo wǒ.", "Mấy hôm nay chị đều không bận, các em có việc gì thì cứ tìm chị."], ["白家月", "好的，谢谢您。", "Hǎo de, xièxie nín.", "Vâng, cảm ơn chị ạ."]]}, {"ten": "Bài khoá 3", "loi": [["陈天中", "喂，家月，你明天有时间吗？我想请你帮个忙。", "Wèi, Jiāyuè, nǐ míngtiān yǒu shíjiān ma? Wǒ xiǎng qǐng nǐ bāng gè máng.", "A lô, Gia Nguyệt, ngày mai bạn có thời gian không? Mình muốn nhờ bạn giúp một việc."], ["白家月", "不好意思，天中，我已经到北京了。", "Bù hǎoyìsi, Tiānzhōng, wǒ yǐjīng dào Běijīng le.", "Ngại quá, Thiên Trung, mình đã đến Bắc Kinh rồi."], ["陈天中", "你是什么时候到的？", "Nǐ shì shénme shíhou dào de?", "Bạn đến lúc nào vậy?"], ["白家月", "我是今天早上到的。你有事可以叫李文帮忙，他还在学校呢。", "Wǒ shì jīntiān zǎoshang dào de. Nǐ yǒu shì kěyǐ jiào Lǐ Wén bāngmáng, tā hái zài xuéxiào ne.", "Mình đến sáng nay. Bạn có việc thì có thể nhờ Lý Văn giúp, cậu ấy vẫn còn ở trường đấy."], ["陈天中", "好的，那我给他打个电话。", "Hǎo de, nà wǒ gěi tā dǎ gè diànhuà.", "Được, vậy mình gọi điện cho cậu ấy."], ["白家月", "好，再见！", "Hǎo, zàijiàn!", "Ừ, tạm biệt!"]]}, {"ten": "Bài khoá 4 · Đọc hiểu", "mo": "Bạch Gia Nguyệt nhắn tin cho cô Vương Nhất Phi", "doan": true, "loi": [["白家月", "王老师，我们已经到北京了，是您姐姐来接的我们。", "Wáng lǎoshī, wǒmen yǐjīng dào Běijīng le, shì nín jiějie lái jiē de wǒmen.", "Cô Vương ơi, chúng em đã đến Bắc Kinh rồi, là chị gái của cô đến đón chúng em."], ["白家月", "她请我们吃了北京烤鸭，还给我们介绍了很多东西。", "Tā qǐng wǒmen chī le Běijīng kǎoyā, hái gěi wǒmen jièshào le hěn duō dōngxi.", "Chị ấy đã mời chúng em ăn vịt quay Bắc Kinh, còn giới thiệu cho chúng em rất nhiều thứ."], ["白家月", "我们的中文不太好，有时不太懂她的意思。", "Wǒmen de Zhōngwén bú tài hǎo, yǒushí bú tài dǒng tā de yìsi.", "Tiếng Trung của chúng em chưa tốt lắm, có lúc không hiểu lắm ý của chị ấy."]]}], "2": [{"ten": "Bài khoá 1", "loi": [["白家月", "请问，这儿有到北京大学的公交车吗？", "Qǐngwèn, zhèr yǒu dào Běijīng Dàxué de gōngjiāochē ma?", "Xin hỏi, ở đây có xe buýt đến Đại học Bắc Kinh không?"], ["服务员", "有，但车站有点儿远。", "Yǒu, dàn chēzhàn yǒudiǎnr yuǎn.", "Có, nhưng bến xe hơi xa."], ["白家月", "这儿好打车吗？", "Zhèr hǎo dǎchē ma?", "Ở đây có dễ bắt taxi không?"], ["服务员", "好打车。", "Hǎo dǎchē.", "Dễ bắt taxi lắm."], ["白家月", "谢谢。安妮，我们还是打车去吧。", "Xièxie. Ānnī, wǒmen háishi dǎchē qù ba.", "Cảm ơn. Annie, chúng ta vẫn nên bắt taxi đi thôi."], ["安妮", "好，没问题。", "Hǎo, méi wèntí.", "Được, không vấn đề gì."]]}, {"ten": "Bài khoá 2", "loi": [["白家月", "学校里人真多啊！", "Xuéxiào li rén zhēn duō a!", "Trong trường đông người thật đấy!"], ["安妮", "是啊，北京大学有四万多名学生呢！", "Shì a, Běijīng Dàxué yǒu sìwàn duō míng xuésheng ne!", "Đúng vậy, Đại học Bắc Kinh có hơn bốn vạn sinh viên đấy!"], ["白家月", "你是怎么知道的？", "Nǐ shì zěnme zhīdào de?", "Sao bạn biết vậy?"], ["安妮", "是网上说的，网上还说北京大学有三千多名外国学生。", "Shì wǎngshang shuō de, wǎngshang hái shuō Běijīng Dàxué yǒu sānqiān duō míng wàiguó xuésheng.", "Trên mạng nói vậy, trên mạng còn nói Đại học Bắc Kinh có hơn ba nghìn sinh viên nước ngoài."], ["白家月", "我也想来这儿学习。", "Wǒ yě xiǎng lái zhèr xuéxí.", "Mình cũng muốn đến đây học."], ["安妮", "那边就有一间教室，我们去看一下吧。", "Nàbian jiù yǒu yì jiān jiàoshì, wǒmen qù kàn yíxià ba.", "Bên kia có một phòng học, chúng ta qua xem thử đi."]]}, {"ten": "Bài khoá 4 · Đọc hiểu", "mo": "Đại học Bắc Kinh", "doan": true, "loi": [["白家月", "北京大学很大，有四万多名学生。", "Běijīng Dàxué hěn dà, yǒu sìwàn duō míng xuésheng.", "Đại học Bắc Kinh rất rộng, có hơn bốn vạn sinh viên."], ["白家月", "学校很漂亮，里边还有家电影院，电影票也不贵，我们有时间还想再过来看个电影。", "Xuéxiào hěn piàoliang, lǐbian hái yǒu jiā diànyǐngyuàn, diànyǐngpiào yě bú guì, wǒmen yǒu shíjiān hái xiǎng zài guòlai kàn ge diànyǐng.", "Trường rất đẹp, bên trong còn có một rạp chiếu phim, vé xem phim cũng không đắt, khi nào có thời gian chúng tôi còn muốn quay lại xem phim."]]}], "3": [{"ten": "Bài khoá 1", "loi": [["王一雪", "今天回来这么晚啊！", "Jīntiān huílái zhème wǎn a!", "Hôm nay anh về muộn thế!"], ["刘明", "工作太多了，下班的时候没做完。", "Gōngzuò tài duō le, xiàbān de shíhou méi zuò wán.", "Nhiều việc quá, đến giờ tan làm vẫn chưa làm xong."], ["王一雪", "菜都做好了，过来吃饭吧。", "Cài dōu zuòhǎo le, guòlái chīfàn ba.", "Cơm nấu xong cả rồi, ra ăn cơm đi anh."], ["刘明", "我想休息一下，喝杯水。", "Wǒ xiǎng xiūxi yíxià, hē bēishuǐ.", "Anh muốn nghỉ một chút, uống cốc nước đã."], ["王一雪", "好的。", "Hǎo de.", "Vâng."]]}, {"ten": "Bài khoá 2", "loi": [["刘明", "我们找个时间去旅游，怎么样？", "Wǒmen zhǎo gè shíjiān qù lǚyóu, zěnmeyàng?", "Mình tìm thời gian đi du lịch nhé, em thấy sao?"], ["王一雪", "好啊，我也很想一起出去玩。", "Hǎo a, wǒ yě hěn xiǎng yìqǐ chūqùwán.", "Hay đấy, em cũng rất muốn cùng nhau đi chơi."], ["刘明", "你想去哪儿？", "Nǐ xiǎng qù nǎr?", "Em muốn đi đâu?"], ["王一雪", "我还没想好呢。", "Wǒ hái méi xiǎng hǎo ne.", "Em vẫn chưa nghĩ ra."], ["刘明", "那你再想一想，你想好了，我来买票。", "Nà nǐ zài xiǎngyixiǎng, nǐ xiǎng hǎo le, wǒ lái mǎipiào.", "Vậy em nghĩ thêm đi, em nghĩ xong rồi anh sẽ mua vé."]]}, {"ten": "Bài khoá 3", "loi": [["刘明", "吃个苹果吧，我都洗好了。", "Chī gè píngguǒ ba, wǒ dōu xǐ hǎo le.", "Ăn quả táo đi, anh rửa sạch cả rồi."], ["王一雪", "好的。", "Hǎo de.", "Vâng."], ["刘明", "就在桌子上，你自己拿。", "Jiù zài zhuōzi shang, nǐ zìjǐ ná.", "Ở ngay trên bàn đấy, em tự lấy nhé."], ["王一雪", "我去洗洗手。对了，我们去西安旅游，怎么样？", "Wǒ qù xǐxi shǒu. Duì le, wǒmen qù Xī'ān lǚyóu, zěnmeyàng?", "Em đi rửa tay đã. À đúng rồi, mình đi Tây An du lịch, anh thấy sao?"], ["刘明", "为什么想去西安？", "Wèishénme xiǎng qù Xī'ān?", "Sao lại muốn đi Tây An?"], ["王一雪", "我看了看网上的介绍，这个时候去西安很不错。", "Wǒ kàn le kàn wǎngshang de jièshào, zhège shíhou qù Xī'ān hěn búcuò.", "Em đã xem giới thiệu trên mạng, đi Tây An vào thời điểm này rất tuyệt."]]}, {"ten": "Bài khoá 4 · Đọc hiểu", "mo": "Một ngày của Lưu Minh", "doan": true, "loi": [["王一雪", "早上，刘明开车送孩子去学校，送完孩子回家后，医院就来电话了，让他回去上班。", "Zǎoshang, Liú Míng kāichē sòng háizi qù xuéxiào, sòng wán háizi huíjiā hòu, yīyuàn jiù lái diànhuà le, ràng tā huíqù shàngbān.", "Buổi sáng, Lưu Minh lái xe đưa con đi học, đưa con xong về nhà thì bệnh viện gọi điện đến, bảo anh ấy quay lại làm việc."], ["王一雪", "我觉得他这个月每天都很累，真想让他休息休息。", "Wǒ juéde tā zhège yuè měitiān dōu hěn lèi, zhēn xiǎng ràng tā xiūxi xiūxi.", "Tôi thấy tháng này ngày nào anh ấy cũng rất mệt, thật muốn để anh ấy nghỉ ngơi một chút."]]}], "4": [{"ten": "Bài khoá 1", "loi": [["刘小雪", "妈妈，我们来过这家商场吗？", "Māma, wǒmen lái guo zhè jiā shāngchǎng ma?", "Mẹ ơi, nhà mình đã đến trung tâm thương mại này chưa ạ?"], ["王一雪", "没来过，这是新开的。", "Méi lái guo, zhè shì xīn kāi de.", "Chưa đến bao giờ, chỗ này mới mở."], ["刘小雪", "我们进去看看吧。", "Wǒmen jìnqù kànkan ba.", "Mình vào trong xem thử đi mẹ."], ["王一雪", "好啊！你想买点儿什么？", "Hǎo a! Nǐ xiǎng mǎidiǎnr shénme?", "Được thôi! Con muốn mua gì nào?"], ["刘小雪", "我想买条裤子。", "Wǒ xiǎng mǎi tiáo kùzi.", "Con muốn mua một chiếc quần."], ["王一雪", "没问题。", "Méi wèntí.", "Không vấn đề gì."]]}, {"ten": "Bài khoá 2", "loi": [["刘小雪", "妈妈，我想买这条白色的裤子。", "Māma, wǒ xiǎng mǎi zhè tiáo báisè de kùzi.", "Mẹ ơi, con muốn mua chiếc quần trắng này."], ["王一雪", "你有很多白色的衣服，为什么还买白色的？", "Nǐ yǒu hěnduō báisè de yīfu, wèishénme hái mǎi báisè de?", "Con có nhiều quần áo trắng rồi, sao còn mua màu trắng nữa?"], ["刘小雪", "因为我喜欢白色啊！", "Yīnwèi wǒ xǐhuan báisè a!", "Vì con thích màu trắng mà!"], ["王一雪", "我觉得这条白色的不太好看，你试试那条红色的吧。", "Wǒ juéde zhè tiáo báisè de bú tài hǎo kàn, nǐ shìshi nà tiáo hóngsè de ba.", "Mẹ thấy chiếc trắng này không đẹp lắm, con thử chiếc màu đỏ kia đi."], ["刘小雪", "我没穿过红色的，红色的好看吗？", "Wǒ méi chuān guo hóngsè de, hóngsè de hǎokàn ma?", "Con chưa mặc màu đỏ bao giờ, màu đỏ có đẹp không ạ?"], ["王一雪", "就是因为没穿过，所以要试试啊！", "Jiùshì yīnwèi méi chuān guo, suǒyǐ yào shìshi a!", "Chính vì chưa mặc bao giờ nên mới phải thử chứ!"]]}, {"ten": "Bài khoá 3", "loi": [["刘小雪", "妈妈，我买个新书包？", "Māma, wǒ mǎi gè xīn shūbāo?", "Mẹ ơi, con mua một chiếc cặp sách mới nhé?"], ["王一雪", "好，那边卖书包，我们过去看看吧。", "Hǎo, nàbiān mài shūbāo, wǒmen guoqù kànkan ba.", "Được, bên kia bán cặp sách, mình qua đó xem đi."], ["刘小雪", "这么多漂亮的书包！", "Zhème duō piàoliang de shūbāo!", "Nhiều cặp sách đẹp quá!"], ["王一雪", "红色的、绿色的、黑色的，你想买哪个？", "Hóngsè de, lǜsè de, hēisè de, nǐ xiǎng mǎi nǎge?", "Màu đỏ, màu xanh lá, màu đen, con muốn mua cái nào?"], ["刘小雪", "绿色的吧！", "Lǜsè de ba!", "Màu xanh lá ạ!"], ["王一雪", "不错，我也觉得绿色的更好看。", "Búcuò, wǒ yě juéde lǜsè de gènghǎo kàn.", "Được đấy, mẹ cũng thấy màu xanh lá đẹp hơn."]]}, {"ten": "Bài khoá 4 · Đọc hiểu", "mo": "Đi trung tâm thương mại", "doan": true, "loi": [["刘小雪", "我和妈妈去了一家商场。", "Wǒ hé māma qùle yì jiā shāngchǎng.", "Tôi và mẹ đã đến một trung tâm thương mại."], ["刘小雪", "因为是新开的，所以这几天东西很便宜。", "Yīnwèi shì xīn kāi de, suǒyǐ zhè jǐ tiān dōngxi hěn piányi.", "Vì mới khai trương nên mấy hôm nay đồ rất rẻ."], ["刘小雪", "商场里的衣服颜色很多。", "Shāngchǎng li de yīfu yánsè hěn duō.", "Quần áo trong trung tâm có rất nhiều màu."], ["刘小雪", "我没穿过红色的裤子，妈妈让我试了试，我觉得我穿红色的也很好看。", "Wǒ méi chuānguo hóngsè de kùzi, māma ràng wǒ shìle shì, wǒ juéde wǒ chuān hóngsè de yě hěn hǎokàn.", "Tôi chưa từng mặc quần màu đỏ, mẹ bảo tôi thử, tôi thấy mình mặc màu đỏ cũng rất đẹp."]]}], "5": [{"ten": "Bài khoá 1", "loi": [["安妮", "家月，快下来吧，第一次去中国朋友家，别晚了。", "Jiāyuè, kuài xiàlái ba, dì-yī cì qù Zhōngguó péngyou jiā, bié wǎn le.", "Gia Nguyệt, mau xuống đi, lần đầu đến nhà bạn Trung Quốc, đừng muộn."], ["白家月", "还有时间，你上来吧。", "Hái yǒu shíjiān, nǐ shànglái ba.", "Vẫn còn thời gian, cậu lên đây đi."], ["安妮", "我不上去了，就在下面等你。", "Wǒ bú shàngqù le, jiù zài xiàmiàn děng nǐ.", "Tớ không lên đâu, tớ đợi cậu ở dưới."], ["白家月", "那我一会儿就下去。", "Nà wǒ yíhuìr jiù xiàqù.", "Vậy lát nữa tớ xuống ngay."], ["安妮", "你快点儿吧。", "Nǐ kuài diǎnr ba.", "Cậu nhanh lên nhé."], ["白家月", "没事，一雪姐说11点前到就可以。", "Méi shì, Yīxuě jiě shuō shíyī diǎn qián dào jiù kěyǐ.", "Không sao, chị Nhất Tuyết nói đến trước 11 giờ là được."]]}, {"ten": "Bài khoá 2", "loi": [["王一雪", "家月、安妮，快进来！我给你们介绍一下，这是孩子们的爷爷、奶奶。", "Jiāyuè, Ānnī, kuài jìnlái! Wǒ gěi nǐmen jièshào yíxià, zhè shì háizimen de yéye, nǎinai.", "Gia Nguyệt, Annie, mau vào đi! Đây là ông bà nội của bọn trẻ."], ["家月、安妮", "你们好！", "Nǐmen hǎo!", "Cháu chào ông bà ạ!"], ["王一雪", "爸、妈，这是白家月，这是安妮。她们都是一飞的学生。", "Bà, mā, zhè shì Bái Jiāyuè, zhè shì Ānnī. Tāmen dōu shì Yīfēi de xuésheng.", "Bố, mẹ, đây là Gia Nguyệt, đây là Annie. Các em đều là học sinh của Nhất Phi."], ["刘爷爷", "家月、安妮，你们好！", "Jiāyuè, Ānnī, nǐmen hǎo!", "Chào Gia Nguyệt, Annie!"], ["白家月", "这是送你们的礼物。", "Zhè shì sòng nǐmen de lǐwù.", "Đây là quà tặng ông bà ạ."], ["刘爷爷", "你们太客气了，还拿这么多礼物来！", "Nǐmen tài kèqi le, hái ná zhème duō lǐwù lái!", "Các cháu khách sáo quá, còn mang nhiều quà thế này!"], ["白家月", "一雪姐，这是给孩子们准备的礼物。", "Yīxuě jiě, zhè shì gěi háizimen zhǔnbèi de lǐwù.", "Chị Nhất Tuyết, đây là quà chuẩn bị cho các cháu."], ["王一雪", "谢谢！你们别客气，快坐吧！", "Xièxie! Nǐmen bié kèqi, kuài zuò ba!", "Cảm ơn! Các em đừng khách sáo, ngồi đi!"]]}, {"ten": "Bài khoá 3", "loi": [["王一雪", "都12点了，我们吃饭吧。", "Dōu shí'èr diǎn le, wǒmen chī fàn ba.", "Đã 12 giờ rồi, chúng ta ăn cơm thôi."], ["白家月", "这么多好吃的，您太客气了！", "Zhème duō hǎochī de, nín tài kèqi le!", "Nhiều món ngon thế này, chị khách sáo quá!"], ["王一雪", "都是我自己做的，你们多吃点儿。", "Dōu shì wǒ zìjǐ zuò de, nǐmen duō chī diǎnr.", "Đều là chị tự nấu, các em ăn nhiều vào."], ["白家月", "奶茶也很好喝，是您自己做的吗？", "Nǎichá yě hěn hǎohē, shì nín zìjǐ zuò de ma?", "Trà sữa cũng rất ngon, là chị tự làm ạ?"], ["王一雪", "不是，奶茶是爷爷买的。", "Bú shì, nǎichá shì yéye mǎi de.", "Không, trà sữa là ông mua."], ["白家月", "在哪儿买的？我还没喝过这么好喝的奶茶。", "Zài nǎr mǎi de? Wǒ hái méi hē guo zhème hǎohē de nǎichá.", "Mua ở đâu ạ? Em chưa từng uống trà sữa ngon thế này."], ["王一雪", "就在前边的商场，吃完饭你们可以跟我去看看。", "Jiù zài qiánbian de shāngchǎng, chī wán fàn nǐmen kěyǐ gēn wǒ qù kànkan.", "Ngay ở TTTM phía trước, ăn xong các em có thể đi xem cùng chị."]]}, {"ten": "Bài khoá 4 · Đọc hiểu", "mo": "Đến nhà chị Nhất Tuyết", "doan": true, "loi": [["白家月", "回国前一天，我们去一雪姐家了。", "Huí guó qián yì tiān, wǒmen qù Yīxuě jiě jiā le.", "Một ngày trước khi về nước, chúng tôi đến nhà chị Nhất Tuyết."], ["白家月", "到她家的时候，饭菜都做好了。", "Dào tā jiā de shíhou, fàncài dōu zuò hǎo le.", "Lúc đến nhà chị ấy, cơm nước đã nấu xong cả rồi."], ["白家月", "刘爷爷还准备了奶茶。", "Liú yéye hái zhǔnbèi le nǎichá.", "Ông Lưu còn chuẩn bị trà sữa."], ["白家月", "因为吃了太多东西，我们吃完饭是走回酒店的。", "Yīnwèi chī le tài duō dōngxi, wǒmen chī wán fàn shì zǒu huí jiǔdiàn de.", "Vì ăn quá nhiều, ăn xong chúng tôi đi bộ về khách sạn."]]}], "6": [{"ten": "Bài khoá 1", "loi": [["王一雪", "明天就是女儿的生日了。", "Míngtiān jiùshì nǚ'ér de shēngrì le.", "Mai là sinh nhật con gái rồi."], ["刘明", "你不说我还真忘了。我们给她准备个什么礼物呢？", "Nǐ bù shuō wǒ hái zhēn wàng le. Wǒmen gěi tā zhǔnbèi gè shénme lǐwù ne?", "Em không nói thì anh quên mất thật. Mình chuẩn bị quà gì cho con đây?"], ["王一雪", "她喜欢画画，你觉得画笔怎么样？", "Tā xǐhuan huà huàr, nǐ juéde huàbǐ zěnmeyàng?", "Con thích vẽ, anh thấy tặng bút vẽ thế nào?"], ["刘明", "就送画笔吧！", "Jiù sòng huàbǐ ba!", "Tặng bút vẽ đi!"], ["王一雪", "那我明天上午就去买？", "Nà wǒ míngtiān shàngwǔ jiù qù mǎi?", "Vậy sáng mai em đi mua luôn nhé?"], ["刘明", "好的！我再给她买个大大的生日蛋糕。", "Hǎo de! Wǒ zài gěi tā mǎi gè dàdàde shēngrì dàngāo.", "Được! Anh sẽ mua thêm cho con một chiếc bánh sinh nhật thật to."]]}, {"ten": "Bài khoá 2", "loi": [["刘明", "小雪，生日快乐！", "Xiǎoxuě, shēngrì kuàilè!", "Tiểu Tuyết, chúc mừng sinh nhật con!"], ["刘小明", "姐姐，生日快乐！", "Jiějie, shēngrì kuàilè!", "Chị ơi, chúc mừng sinh nhật!"], ["王一雪", "小雪，这是爸爸、妈妈送你的礼物。", "Xiǎoxuě, zhè shì bàba, māma sòng nǐ de lǐwù.", "Tiểu Tuyết, đây là quà bố mẹ tặng con."], ["刘明", "你打开看看喜欢不喜欢。", "Nǐ dǎkāi kànkan xǐhuan bu xǐhuan.", "Con mở ra xem có thích không."], ["刘小雪", "画笔！我很喜欢！", "Huàbǐ! Wǒ hěn xǐhuan!", "Bút vẽ! Con thích lắm!"], ["王一雪", "那你想画点儿什么？", "Nà nǐ xiǎng huà diǎnr shénme?", "Vậy con muốn vẽ gì nào?"], ["刘小雪", "画我们的家！有爸爸、妈妈、弟弟，还有黑色的狗、白色的猫什么的。", "Huà wǒmen de jiā! Yǒu bàba, māma, dìdi, háiyǒu hēisè de gǒu, báisè de māo shénme de.", "Vẽ nhà mình ạ! Có bố, mẹ, em trai, còn có chú chó đen, con mèo trắng và nhiều thứ nữa."], ["刘小明", "那我要画一个穿白色衣服的姐姐。", "Nà wǒ yào huà yí gè chuān báisè yīfu de jiějie.", "Vậy em sẽ vẽ chị mặc quần áo màu trắng."]]}, {"ten": "Bài khoá 3", "loi": [["刘明", "小雪，看看今天有什么好吃的。", "Xiǎoxuě, kànkan jīntiān yǒu shénme hǎochī de.", "Tiểu Tuyết, xem hôm nay có món gì ngon nào."], ["刘小雪", "长长的面条儿，大大的蛋糕。", "Chángchángde miàntiáor, dàdàde dàngāo.", "Mì sợi dài dài, bánh kem to to."], ["刘明", "你看，还有鱼啊肉啊什么的，都是你喜欢吃的。", "Nǐ kàn, háiyǒu yú a ròu a shénme de, dōu shì nǐ xǐhuan chī de.", "Con xem, còn có cá, thịt nữa, đều là những món con thích ăn."], ["刘小雪", "谢谢爸爸、妈妈！", "Xièxie bàba, māma!", "Con cảm ơn bố mẹ!"], ["王一雪", "快去叫弟弟过来吃饭吧，吃完饭我们还要出去玩呢。", "Kuài qù jiào dìdi guolái chīfàn ba, chīwánfàn wǒmen háiyào chūqùwán ne.", "Mau đi gọi em trai lại ăn cơm đi, ăn xong cả nhà còn đi chơi nữa."], ["刘小雪", "过生日真好啊！", "Guòshēngrì zhēn hǎo a!", "Được tổ chức sinh nhật thích thật!"], ["王一雪", "是的，过生日就要吃好吃的，还要高高兴兴地玩。", "Shì de, guòshēngrì jiùyào chī hǎochī de, háiyào gāogāoxìngxìng de wán.", "Đúng vậy, sinh nhật là phải ăn món ngon, còn phải vui vẻ chơi đùa nữa."]]}, {"ten": "Bài khoá 4 · Đọc hiểu", "mo": "Sinh nhật con gái", "doan": true, "loi": [["王一雪", "今天是女儿的生日。", "Jīntiān shì nǚ'ér de shēngrì.", "Hôm nay là sinh nhật con gái."], ["王一雪", "我们买了蛋糕，做了面条儿，还做了鱼啊肉啊什么的。", "Wǒmen mǎi le dàngāo, zuò le miàntiáor, hái zuò le yú a ròu a shénme de.", "Chúng tôi mua bánh kem, nấu mì, còn làm cá, thịt và nhiều món khác."], ["王一雪", "吃完晚饭，一家人去看了个电影。", "Chī wán wǎnfàn, yìjiārén qù kàn le gè diànyǐng.", "Ăn tối xong, cả nhà đi xem một bộ phim."], ["王一雪", "回家后，孩子们早早地就上床了。", "Huí jiā hòu, háizimen zǎozǎo de jiù shàngchuáng le.", "Về nhà, bọn trẻ đã lên giường từ sớm."], ["王一雪", "明天不上学，他们说要舒服舒服地睡一觉，让我们晚点儿叫他们起床。", "Míngtiān bù shàngxué, tāmen shuō yào shūfu shūfu de shuì yí jiào, ràng wǒmen wǎn diǎnr jiào tāmen qǐchuáng.", "Mai không phải đi học, chúng nói muốn ngủ một giấc thật thoải mái, bảo chúng tôi gọi chúng dậy muộn một chút."], ["王一雪", "这是很忙、很累，但很快乐的一天。", "Zhè shì hěn máng, hěn lèi, dàn hěn kuàilè de yì tiān.", "Đây là một ngày rất bận, rất mệt nhưng rất vui."]]}], "7": [{"ten": "Bài khoá 1", "loi": [["陈天中", "安妮，你是什么时候从北京回来的？", "Ānnī, nǐ shì shénme shíhou cóng Běijīng huílái de?", "Annie, cậu từ Bắc Kinh về lúc nào vậy?"], ["安妮", "昨天下午。天中，你怎么一下课就往外跑？", "Zuótiān xiàwǔ. Tiānzhōng, nǐ zěnme yíxià kè jiù wǎng wài pǎo?", "Chiều hôm qua. Thiên Trung, sao vừa tan học cậu đã chạy ra ngoài thế?"], ["陈天中", "我跟同学说好了，一起去打篮球。", "Wǒ gēn tóngxué shuōhǎo le, yìqǐ qù dǎlánqiú.", "Mình hẹn với bạn rồi, cùng đi chơi bóng rổ."], ["安妮", "我也想跟你们一起玩。", "Wǒ yě xiǎng gēn nǐmen yìqǐ wán.", "Mình cũng muốn chơi cùng các cậu."], ["陈天中", "没问题，走吧。", "Méi wèntí, zǒu ba.", "Không vấn đề gì, đi thôi."]]}, {"ten": "Bài khoá 2", "loi": [["安妮", "天中，你是不是很喜欢打篮球？", "Tiānzhōng, nǐ shìbushì hěn xǐhuan dǎlánqiú?", "Thiên Trung, có phải cậu rất thích chơi bóng rổ không?"], ["陈天中", "没错。", "Méicuò.", "Đúng vậy."], ["安妮", "你还喜欢什么运动？", "Nǐ hái xǐhuan shénme yùndòng?", "Cậu còn thích môn thể thao nào nữa?"], ["陈天中", "我还喜欢踢足球，一到星期天就跟朋友们去踢球。", "Wǒ hái xǐhuan tīzúqiú, yí dào xīngqītiān jiù gēn péngyou men qù tīqiú.", "Mình còn thích đá bóng, cứ đến chủ nhật là đi đá bóng với bạn bè."], ["安妮", "你踢得怎么样？", "Nǐ tī de zěnmeyàng?", "Cậu đá thế nào?"], ["陈天中", "我踢得还可以。", "Wǒ tī de hái kěyǐ.", "Mình đá cũng tạm được."]]}, {"ten": "Bài khoá 3", "loi": [["陈天中", "你篮球打得怎么样？", "Nǐ lánqiú dǎ de zěnmeyàng?", "Cậu chơi bóng rổ thế nào?"], ["安妮", "打得还可以。", "Dǎ de hái kěyǐ.", "Chơi cũng tạm được."], ["陈天中", "跑步呢？你跑得快不快？", "Pǎobù ne? Nǐ pǎodekuài bu kuài?", "Còn chạy bộ thì sao? Cậu chạy có nhanh không?"], ["安妮", "我跑得不快，也不太喜欢跑步。", "Wǒ pǎo de bú kuài, yě bú tài xǐhuan pǎobù.", "Mình chạy không nhanh, cũng không thích chạy bộ lắm."], ["陈天中", "那你喜欢游泳吗？", "Nà nǐ xǐhuan yóuyǒng ma?", "Vậy cậu có thích bơi không?"], ["安妮", "喜欢，但我游泳游得不太快。", "Xǐhuan, dàn wǒ yóuyǒng yóu de bú tài kuài.", "Thích, nhưng mình bơi không nhanh lắm."]]}, {"ten": "Bài khoá 4 · Đọc hiểu", "mo": "Sở thích của tôi", "doan": true, "loi": [["陈天中", "我的爱好是运动。", "Wǒ de àihào shì yùndòng.", "Sở thích của tôi là thể thao."], ["陈天中", "从上小学开始，我每天都跟爸爸去运动。", "Cóng shàng xiǎoxué kāishǐ, wǒ měitiān dōu gēn bàba qù yùndòng.", "Từ hồi học tiểu học, ngày nào tôi cũng cùng bố đi tập thể thao."], ["陈天中", "现在我篮球打得很好，足球踢得不错，游泳游得也很快。", "Xiànzài wǒ lánqiú dǎ de hěn hǎo, zúqiú tī de búcuò, yóuyǒng yóu de yě hěn kuài.", "Bây giờ tôi chơi bóng rổ rất giỏi, đá bóng khá tốt, bơi cũng rất nhanh."], ["陈天中", "我一有时间就去运动。", "Wǒ yì yǒu shíjiān jiù qù yùndòng.", "Cứ có thời gian là tôi đi tập thể thao."]]}], "8": [{"ten": "Bài khoá 1", "loi": [["王一雪", "你看，这两块手表怎么样？", "Nǐ kàn, zhè liǎngkuài shǒubiǎo zěnmeyàng?", "Anh xem, hai chiếc đồng hồ này thế nào?"], ["刘明", "都不错！", "Dōu búcuò!", "Đều đẹp cả!"], ["王一雪", "我喜欢左边这个。", "Wǒ xǐhuan zuǒbiān zhège.", "Em thích chiếc bên trái này."], ["刘明", "我也觉得左边的比右边的好看。", "Wǒ yě juéde zuǒbiān de bǐ yòubiān de hǎokàn.", "Anh cũng thấy chiếc bên trái đẹp hơn chiếc bên phải."], ["王一雪", "你看看要多少钱！", "Nǐ kànkan yào duōshao qián!", "Anh xem giá bao nhiêu kìa!"], ["刘明", "真不便宜！八千八！", "Zhēn bù piányi! Bāqiān bā!", "Không rẻ thật! Tám nghìn tám!"]]}, {"ten": "Bài khoá 2", "loi": [["刘明", "今天有不少电影，我们看个电影吧。", "Jīntiān yǒu bù shǎo diànyǐng, wǒmen kàn gè diànyǐng ba.", "Hôm nay có khá nhiều phim, mình xem một bộ đi."], ["王一雪", "好啊！我们看哪个？", "Hǎo a! Wǒmen kàn nǎge?", "Được đấy! Mình xem phim nào?"], ["刘明", "我记得你喜欢看爱情片，我们看那个爱情片，怎么样？", "Wǒ jìde nǐ xǐhuan kàn àiqíngpiàn, wǒmen kàn nàge àiqíngpiàn, zěnmeyàng?", "Anh nhớ em thích xem phim tình cảm, mình xem phim tình cảm kia nhé?"], ["王一雪", "还是看这个吧，我看网上说这个电影比那个爱情片更有意思。", "Háishi kàn zhège ba, wǒ kàn wǎngshang shuō zhège diànyǐng bǐ nàge àiqíngpiàn gèng yǒuyìsi.", "Xem phim này đi, em thấy trên mạng nói phim này hay hơn phim tình cảm kia."], ["刘明", "好。我去买票。", "Hǎo. Wǒ qù mǎipiào.", "Được. Anh đi mua vé."], ["王一雪", "到网上买吧，网上买比在这里买便宜。", "Dào wǎngshang mǎi ba, wǎngshang mǎi bǐ zài zhèlǐ mǎi piányi.", "Mua trên mạng đi, mua trên mạng rẻ hơn mua ở đây."]]}, {"ten": "Bài khoá 3", "loi": [["刘明", "您好，就要这几个菜吧，谢谢！", "Nínhǎo, jiùyào zhè jǐgè cài ba, xièxie!", "Chào anh, lấy mấy món này thôi, cảm ơn!"], ["王一雪", "怎么点这么多菜？", "Zěnme diǎn zhème duō cài?", "Sao gọi nhiều món thế?"], ["刘明", "你想想，今天是几月几号？", "Nǐ xiǎngxiang, jīntiān shì jǐyuè jǐhào?", "Em nghĩ xem, hôm nay là ngày mấy tháng mấy?"], ["王一雪", "8月27号。啊！我的生日！", "8 yuè 27 hào. A! Wǒ de shēngrì!", "Ngày 27 tháng 8. A! Sinh nhật em!"], ["刘明", "生日快乐！虽然你忘了，但是我记得。看看是什么？", "Shēngrì kuàilè! Suīrán nǐ wàng le, dànshì wǒ jìde. Kànkan shì shénme?", "Chúc mừng sinh nhật! Tuy em quên nhưng anh nhớ. Xem đây là gì nào?"], ["王一雪", "手表！吃饭、看电影、买手表，今天花了不少钱吧？", "Shǒubiǎo! Chīfàn, kàn diànyǐng, mǎi shǒubiǎo, jīntiān huā le bù shǎo qián ba?", "Đồng hồ! Ăn cơm, xem phim, mua đồng hồ, hôm nay tốn không ít tiền nhỉ?"], ["刘明", "虽然花了一些钱，但是我们过了一个快乐的生日。", "Suīrán huā le yìxiē qián, dànshì wǒmen guo le yí gè kuàilè de shēngrì.", "Tuy tốn một ít tiền, nhưng chúng mình đã có một sinh nhật vui vẻ."]]}, {"ten": "Bài khoá 4 · Đọc hiểu", "mo": "Sinh nhật của vợ", "doan": true, "loi": [["短文", "虽然妻子忘了今天是自己的生日，但是丈夫记得。", "Suīrán qīzi wàng le jīntiān shì zìjǐ de shēngrì, dànshì zhàngfu jìde.", "Tuy người vợ quên hôm nay là sinh nhật mình, nhưng người chồng thì nhớ."], ["短文", "丈夫请妻子去饭馆吃饭、去电影院看电影，还给妻子买了一块非常漂亮的手表。", "Zhàngfu qǐng qīzi qù fànguǎn chīfàn, qù diànyǐngyuàn kàn diànyǐng, hái gěi qīzi mǎi le yí kuài fēicháng piàoliang de shǒubiǎo.", "Người chồng mời vợ đi quán ăn, đi rạp xem phim, còn mua cho vợ một chiếc đồng hồ rất đẹp."], ["短文", "妻子觉得今天很快乐。", "Qīzi juéde jīntiān hěn kuàilè.", "Người vợ thấy hôm nay rất vui."]]}], "9": [{"ten": "Bài khoá 1", "loi": [["王一雪", "儿子的裤子坏了，我们给他买条新的吧。", "Érzi de kùzi huài le, wǒmen gěi tā mǎi tiáo xīn de ba.", "Quần của con hỏng rồi, mình mua cho con một chiếc mới nhé."], ["刘明", "好啊。", "Hǎo a.", "Được đấy."], ["王一雪", "你看这条黑色的怎么样？", "Nǐ kàn zhè tiáo hēisè de zěnmeyàng?", "Anh xem chiếc màu đen này thế nào?"], ["刘明", "没有你上次买的那条好看。", "Méiyǒu nǐ shàngcì mǎi de nà tiáo hǎokàn.", "Không đẹp bằng chiếc lần trước em mua."], ["王一雪", "旁边的男孩儿就穿了这样的裤子，我觉得很好看啊！", "Pángbiān de nánháir jiù chuān le zhèyàng de kùzi, wǒ juéde hěn hǎokàn a!", "Cậu bé bên cạnh mặc đúng kiểu quần này, em thấy rất đẹp mà!"], ["刘明", "儿子的个子没有他那么高，穿上就不会太好看。", "Érzi de gèzi méiyǒu tā nàme gāo, chuān shàng jiù bú huì tài hǎokàn.", "Con không cao bằng cậu bé đó, mặc vào chắc sẽ không đẹp lắm."], ["王一雪", "好吧，我们再去那边看看。", "Hǎo ba, wǒmen zài qù nàbiān kànkan.", "Thôi được, mình sang bên kia xem tiếp."]]}, {"ten": "Bài khoá 2", "loi": [["王一雪", "门口有家奶茶店。你想喝杯奶茶吗？", "Ménkǒu yǒu jiā nǎichá diàn. Nǐ xiǎng hēbēi nǎichá ma?", "Ở cổng có một quán trà sữa. Anh có muốn uống một cốc không?"], ["刘明", "我想喝咖啡，还是去咖啡店吧。", "Wǒ xiǎng hēkāfēi, háishi qù kāfēidiàn ba.", "Anh muốn uống cà phê, hay là mình đi quán cà phê đi."], ["王一雪", "咖啡店离这儿有点儿远。", "Kāfēidiàn lí zhèr yǒudiǎnr yuǎn.", "Quán cà phê cách đây hơi xa."], ["刘明", "没关系，那家店的咖啡很好喝。", "Méiguānxì, nà jiā diàn de kāfēi hěn hǎohē.", "Không sao, cà phê quán đó rất ngon."], ["王一雪", "那你等一下，我去买杯奶茶。", "Nà nǐ děng yíxià, wǒ qù mǎi bēi nǎichá.", "Vậy anh đợi một chút, em đi mua cốc trà sữa."], ["刘明", "你不想喝咖啡吗？", "Nǐ bù xiǎng hēkāfēi ma?", "Em không muốn uống cà phê à?"], ["王一雪", "喝了咖啡，晚上就别想睡觉了。", "Hē le kāfēi, wǎnshang jiù bié xiǎng shuìjiào le.", "Uống cà phê rồi thì tối đừng mong ngủ được."]]}, {"ten": "Bài khoá 3", "loi": [["刘明", "我们打车回去吧。", "Wǒmen dǎchē huíqù ba.", "Mình bắt taxi về nhé."], ["王一雪", "这里离家很近，还是走路吧。", "Zhèlǐ líjiā hěn jìn, háishi zǒulù ba.", "Ở đây gần nhà lắm, hay là đi bộ đi."], ["刘明", "要走多长时间？", "Yào zǒu duōzhǎngshíjiān?", "Phải đi bao lâu?"], ["王一雪", "走半个多小时就到了。", "Zǒu bàn gè duō xiǎoshí jiù dào le.", "Đi hơn nửa tiếng là tới."], ["刘明", "好的。每天上下班都坐车，今天运动运动吧。", "Hǎo de. Měitiān shàngxiàbān dōu zuòchē, jīntiān yùndòng yùndòng ba.", "Được. Ngày nào đi làm cũng ngồi xe, hôm nay vận động một chút vậy."]]}, {"ten": "Bài khoá 4 · Đọc hiểu", "mo": "Cuối tuần đi dạo", "doan": true, "loi": [["王一雪", "这周刘明休息，我下班后跟他去了一家商店。", "Zhè zhōu Liú Míng xiūxi, wǒ xiàbān hòu gēn tā qù le yì jiā shāngdiàn.", "Tuần này Lưu Minh được nghỉ, sau khi tan làm tôi cùng anh ấy đến một cửa hàng."], ["王一雪", "商店里边的衣服没有大商场里的好看。", "Shāngdiàn lǐbian de yīfu méiyǒu dà shāngchǎng lǐ de hǎokàn.", "Quần áo trong cửa hàng không đẹp bằng quần áo ở trung tâm thương mại lớn."], ["王一雪", "我们没有买到喜欢的衣服，从商店出来就到咖啡店坐了坐。", "Wǒmen méiyǒu mǎidào xǐhuan de yīfu, cóng shāngdiàn chūlái jiù dào kāfēidiàn zuò le zuò.", "Chúng tôi không mua được bộ quần áo nào ưng ý, ra khỏi cửa hàng thì vào quán cà phê ngồi một lúc."], ["王一雪", "因为想运动运动，所以喝完东西，我们就走回家了。", "Yīnwèi xiǎng yùndòng yùndòng, suǒyǐ hē wán dōngxi, wǒmen jiù zǒu huí jiā le.", "Vì muốn vận động một chút, nên uống xong, chúng tôi đi bộ về nhà."]]}], "10": [{"ten": "Bài khoá 1", "loi": [["刘明", "小明，你们明天开学，你准备好了吗？", "Xiǎomíng, nǐmen míngtiān kāixué, nǐ zhǔnbèi hǎo le ma?", "Tiểu Minh, mai các con khai giảng rồi, con chuẩn bị xong chưa?"], ["刘小明", "明天就开学吗？爸爸，我的书包你看见了吗？", "Míngtiān jiù kāixué ma? Bàba, wǒ de shūbāo nǐ kànjiàn le ma?", "Mai khai giảng rồi ạ? Bố ơi, bố có thấy cặp sách của con không?"], ["刘明", "书包在门后面。", "Shūbāo zài mén hòumiàn.", "Cặp sách ở sau cửa."], ["刘小明", "书在哪儿呢？笔呢？", "Shū zài nǎr ne? Bǐ ne?", "Sách ở đâu ạ? Còn bút đâu?"], ["刘明", "书在床上，笔在桌子上。", "Shū zài chuáng shang, bǐ zài zhuōzi shang.", "Sách ở trên giường, bút ở trên bàn."], ["刘小明", "太好了！现在都准备好了。", "Tài hǎo le! Xiànzài dōu zhǔnbèi hǎo le.", "Tốt quá! Giờ chuẩn bị xong cả rồi."], ["刘明", "这次爸爸帮你，下次你自己准备，好不好？", "Zhècì bàba bāng nǐ, xiàcì nǐ zìjǐ zhǔnbèi, hǎobuhǎo?", "Lần này bố giúp con, lần sau con tự chuẩn bị nhé, được không?"], ["刘小明", "好！", "Hǎo!", "Vâng ạ!"]]}, {"ten": "Bài khoá 2", "loi": [["王一雪", "小雪，你在做什么呢？", "Xiǎoxuě, nǐ zài zuò shénme ne?", "Tiểu Tuyết, con đang làm gì đấy?"], ["刘小雪", "明天考试，我在看书呢。", "Míngtiān kǎoshì, wǒ zài kànshū ne.", "Mai con thi, con đang ôn bài ạ."], ["王一雪", "这些词要好好看看。", "Zhèxiē cí yào hǎohǎo kànkan.", "Những từ này phải xem kỹ vào nhé."], ["刘小雪", "我看过了，意思也都懂了。", "Wǒ kàn guo le, yìsi yě dōu dǒng le.", "Con xem rồi, nghĩa cũng hiểu hết rồi."], ["王一雪", "你的本子呢？本子上做错的题也要看一看。", "Nǐ de běnzi ne? Běnzi shang zuò cuò de tí yě yào kànyikàn.", "Vở của con đâu? Những bài làm sai trong vở cũng phải xem lại."], ["刘小雪", "妈妈，是您准备考试还是我准备考试？", "Māma, shì nín zhǔnbèi kǎoshì háishi wǒ zhǔnbèi kǎoshì?", "Mẹ ơi, là mẹ chuẩn bị thi hay con chuẩn bị thi ạ?"]]}, {"ten": "Bài khoá 3", "loi": [["刘小雪", "妈妈，我回来了！", "Māma, wǒ huílái le!", "Mẹ ơi, con về rồi!"], ["王一雪", "我买了奶茶，就在桌子上，自己去拿吧。", "Wǒ mǎi le nǎichá, jiù zài zhuōzi shang, zìjǐ qù ná ba.", "Mẹ mua trà sữa rồi, ở ngay trên bàn, con tự ra lấy nhé."], ["刘小雪", "谢谢妈妈！", "Xièxie māma!", "Con cảm ơn mẹ!"], ["王一雪", "今天考试考得怎么样？", "Jīntiān kǎoshì kǎo de zěnmeyàng?", "Hôm nay thi thế nào?"], ["刘小雪", "我觉得比上次好。", "Wǒ juéde bǐ shàngcì hǎo.", "Con thấy tốt hơn lần trước."], ["王一雪", "真不错！饭菜快要做好了，你叫弟弟一起去洗手吧。", "……", "Giỏi lắm! Cơm sắp nấu xong rồi, con gọi em trai cùng đi rửa tay đi."], ["刘小明", "妈妈，我是第一名，姐姐还没洗完呢。", "Māma, wǒ shì dìyì míng, jiějie hái méi xǐwán ne.", "Mẹ ơi, con nhất, chị vẫn chưa rửa xong kìa."], ["王一雪", "你洗得真快啊！", "Nǐ xǐ de zhēn kuài a!", "Con rửa nhanh thật đấy!"]]}, {"ten": "Bài khoá 4 · Đọc hiểu", "mo": "Sắp đi học rồi", "doan": true, "loi": [["刘小雪", "快要开学了，爸爸帮弟弟准备书包、本子和笔。", "Kuài yào kāixué le, bàba bāng dìdi zhǔnbèi shūbāo, běnzi hé bǐ.", "Sắp khai giảng rồi, bố giúp em trai chuẩn bị cặp sách, vở và bút."], ["刘小雪", "我就要考试了，妈妈让我看书、看做错的题。", "Wǒ jiù yào kǎoshì le, māma ràng wǒ kàn shū, kàn zuòcuò de tí.", "Tôi sắp thi rồi, mẹ bảo tôi đọc sách, xem lại những câu làm sai."], ["刘小雪", "我们上学，爸爸、妈妈比我们还忙。", "Wǒmen shàngxué, bàba, māma bǐ wǒmen hái máng.", "Chúng tôi đi học mà bố mẹ còn bận hơn chúng tôi."], ["刘小雪", "我问他们：“是我和弟弟上学还是你们上学？”", "Wǒ wèn tāmen: “Shì wǒ hé dìdi shàngxué háishi nǐmen shàngxué?”", "Tôi hỏi bố mẹ: “Là con và em trai đi học hay là bố mẹ đi học ạ?”"], ["刘小雪", "我问完，他们都笑了。", "Wǒ wèn wán, tāmen dōu xiào le.", "Tôi hỏi xong, bố mẹ đều cười."]]}], "11": [{"ten": "Bài khoá 1", "loi": [["王一飞", "家月，都下课了，你怎么还不回家？", "Jiāyuè, dōu xiàkè le, nǐ zěnme hái bù huíjiā?", "Gia Nguyệt, tan học rồi, sao em còn chưa về nhà?"], ["白家月", "我头疼，不太舒服。", "Wǒ tóuténg, bú tài shūfu.", "Em đau đầu, không được khỏe lắm."], ["王一飞", "你这几天经常头疼，去医院看看吧。", "Nǐ zhè jǐtiān jīngcháng tóuténg, qù yīyuàn kànkan ba.", "Mấy hôm nay em hay đau đầu, đi bệnh viện khám đi."], ["白家月", "我想休息一下，现在不能动，一动就疼。", "Wǒ xiǎng xiūxi yíxià, xiànzài bù néng dòng, yídòng jiù téng.", "Em muốn nghỉ một chút, giờ không cử động được, cứ động là đau."], ["王一飞", "那你在这儿坐着，我去开车，一会儿送你去医院。", "Nà nǐ zài zhèr zuò zhe, wǒ qù kāichē, yíhuìr sòng nǐ qù yīyuàn.", "Vậy em ngồi đây nhé, cô đi lấy xe, lát nữa đưa em đi bệnh viện."], ["白家月", "谢谢王老师。", "Xièxie Wáng lǎoshī.", "Em cảm ơn cô Vương."]]}, {"ten": "Bài khoá 2", "loi": [["王一飞", "现在路上车多，还下着雪，我开慢一点儿。", "Xiànzài lùshangchē duō, hái xiàzhexuě, wǒ kāi màn yìdiǎnr.", "Giờ trên đường nhiều xe, lại đang có tuyết, cô lái chậm một chút."], ["白家月", "没问题，现在头没那么疼了。", "Méi wèntí, xiànzài tóu méi nàme téng le.", "Không sao ạ, giờ đầu em không đau như lúc nãy nữa."], ["王一飞", "好。李文来电话了，你帮我接一下。", "Hǎo. Lǐ Wén lái diànhuà le, nǐ bāng wǒ jiē yíxià.", "Được. Lý Văn gọi đến, em nghe máy giúp cô nhé."], ["白家月", "喂，李文。王老师开着车呢，你找她有事吗？", "Wèi, Lǐ Wén. Wáng lǎoshī kāizhechē ne, nǐ zhǎo tā yǒushì ma?", "A lô, Lý Văn. Cô Vương đang lái xe, cậu tìm cô có việc gì không?"], ["李文", "没什么事。今天雪这么大，你们开车去哪儿啊？", "Méi shénme shì. Jīntiān xuě zhème dà, nǐmen kāichē qù nǎr a?", "Không có gì. Hôm nay tuyết to thế, các cậu lái xe đi đâu vậy?"], ["白家月", "去医院，我头有点儿疼。", "Qù yīyuàn, wǒ tóu yǒudiǎnr téng.", "Đi bệnh viện, mình hơi đau đầu."], ["李文", "那我一会儿去看看你。", "Nà wǒ yíhuìr qù kànkan nǐ.", "Vậy lát nữa mình qua thăm cậu."]]}, {"ten": "Bài khoá 3", "loi": [["白家月", "李文，快请进！", "Lǐ Wén, kuài qǐng jìn!", "Lý Văn, mời vào đi!"], ["李文", "家月，你怎么样了？头还疼吗？", "Jiāyuè, nǐ zěnmeyàng le? Tóu hái téng ma?", "Gia Nguyệt, cậu thế nào rồi? Đầu còn đau không?"], ["白家月", "不那么疼了。医生开了一些药，吃完就好多了。", "Bú nàme téng le. Yīshēng kāi le yìxiē yào, chī wán jiù hǎoduō le.", "Không đau lắm nữa. Bác sĩ kê ít thuốc, uống xong đỡ nhiều rồi."], ["李文", "那就好！", "Nà jiù hǎo!", "Vậy thì tốt!"], ["王一飞", "家月，你想不想吃点儿东西？", "Jiāyuè, nǐ xiǎng bu xiǎng chī diǎnr dōngxi?", "Gia Nguyệt, em có muốn ăn chút gì không?"], ["李文", "吃点儿吧，身体不舒服时更要好好吃饭。", "Chī diǎnr ba, shēntǐ bù shūfu shí gèng yào hǎohǎo chīfàn.", "Ăn chút đi, lúc không khỏe càng phải ăn uống đầy đủ."], ["白家月", "吃点儿什么呢？", "Chī diǎnr shénme ne?", "Ăn gì bây giờ nhỉ?"], ["王一飞", "你最喜欢吃中国菜，我做几个中国菜吧。", "Nǐ zuì xǐhuan chī Zhōngguó cài, wǒ zuò jǐgè Zhōngguó cài ba.", "Em thích ăn món Trung Quốc nhất, cô nấu mấy món Trung Quốc nhé."], ["白家月", "好的，谢谢王老师。", "Hǎo de, xièxie Wáng lǎoshī.", "Vâng, em cảm ơn cô Vương."]]}, {"ten": "Bài khoá 4 · Đọc hiểu", "mo": "Mấy hôm nay tôi bị ốm", "doan": true, "loi": [["白家月", "我这几天经常头疼，从药店买了点儿药，没去医院。", "Wǒ zhè jǐ tiān jīngcháng tóuténg, cóng yàodiàn mǎile diǎnr yào, méi qù yīyuàn.", "Mấy ngày nay tôi thường xuyên bị đau đầu, đã mua ít thuốc ở hiệu thuốc, không đi bệnh viện."], ["白家月", "今天下课后，王老师看我不舒服，就送我去医院了。", "Jīntiān xià kè hòu, Wáng lǎoshī kàn wǒ bù shūfu, jiù sòng wǒ qù yīyuàn le.", "Hôm nay sau khi tan học, cô Vương thấy tôi không khỏe nên đã đưa tôi đi bệnh viện."], ["白家月", "从医院回来，李文也来看我了。", "Cóng yīyuàn huílái, Lǐ Wén yě lái kàn wǒ le.", "Từ bệnh viện trở về, Lý Văn cũng đến thăm tôi."], ["白家月", "现在他们都回去了，我也要睡觉了。", "Xiànzài tāmen dōu huíqù le, wǒ yě yào shuìjiào le.", "Bây giờ mọi người đều về rồi, tôi cũng phải đi ngủ đây."]]}], "12": [{"ten": "Bài khoá 1", "loi": [["王一雪", "喂，家月，是你啊！有什么事情吗？", "Wèi, Jiāyuè, shì nǐ a! Yǒu shénme shìqing ma?", "A lô, Gia Nguyệt, là em à! Có chuyện gì không?"], ["白家月", "没什么事，就想跟您说说话。", "Méi shénme shì, jiù xiǎng gēn nín shuōshuohuà.", "Không có gì đâu ạ, em chỉ muốn nói chuyện với chị thôi."], ["王一雪", "好啊。你今天没课吗？", "Hǎo a. Nǐ jīntiān méi kè ma?", "Được chứ. Hôm nay em không có tiết à?"], ["白家月", "下午有课。您那里天气怎么样？", "Xiàwǔ yǒu kè. Nín nàlǐ tiānqì zěnmeyàng?", "Chiều em có tiết ạ. Thời tiết chỗ chị thế nào?"], ["王一雪", "北京这几天虽然是晴天，但是有点儿冷。", "Běijīng zhè jǐtiān suīrán shì qíngtiān, dànshì yǒudiǎnr lěng.", "Mấy hôm nay Bắc Kinh tuy trời nắng nhưng hơi lạnh."], ["白家月", "我这里比北京冷多了，外边还正下着雪呢！", "Wǒ zhèlǐ bǐ Běijīng lěng duō le, wàibiān hái zhèng xiàzhexuě ne!", "Chỗ em lạnh hơn Bắc Kinh nhiều, bên ngoài vẫn đang có tuyết rơi đây!"]]}, {"ten": "Bài khoá 2", "loi": [["王一雪", "喂，一飞，听家月说你那边下雪了，下得大不大？", "Wèi, Yīfēi, tīng Jiāyuè shuō nǐ nàbiān xiàxuě le, xià de dàbudà?", "A lô, Nhất Phi, nghe Gia Nguyệt nói chỗ em có tuyết, tuyết có to không?"], ["王一飞", "今天不大，昨天比今天下得大。", "Jīntiān bú dà, zuótiān bǐ jīntiān xià de dà.", "Hôm nay không to, hôm qua tuyết to hơn hôm nay."], ["王一雪", "天气不好，你去外面的时候多穿点儿衣服。", "Tiānqì bù hǎo, nǐ qù wàimiàn de shíhou duō chuān diǎnr yīfu.", "Thời tiết không tốt, lúc ra ngoài em mặc nhiều áo vào nhé."], ["王一飞", "这几天我在网上上课，没出去过。", "Zhè jǐtiān wǒ zài wǎngshang shàngkè, méi chūqù guo.", "Mấy hôm nay em dạy online, chưa ra ngoài lần nào."], ["王一雪", "那就好，有事记得给我打电话。", "Nà jiù hǎo, yǒushì jìde gěi wǒ dǎ diànhuà.", "Vậy thì tốt, có việc gì nhớ gọi cho chị nhé."], ["王一飞", "好的。现在不下雪了，我出去买点儿吃的。", "Hǎo de. Xiànzài bú xiàxuě le, wǒ chūqù mǎidiǎnr chī de.", "Vâng. Giờ hết tuyết rồi, em ra ngoài mua ít đồ ăn."], ["王一雪", "一次多买点儿，阴天下雪什么的就少出去吧。", "Yícì duō mǎidiǎnr, yīntiān xiàxuě shénme de jiù shǎo chūqù ba.", "Mua một lần nhiều vào, trời âm u hay có tuyết thì hạn chế ra ngoài nhé."]]}, {"ten": "Bài khoá 3", "loi": [["李文", "喂，家月，今天天气不错，我们去跑步吧！", "Wèi, Jiāyuè, jīntiān tiānqì búcuò, wǒmen qù pǎobù ba!", "A lô, Gia Nguyệt, hôm nay trời đẹp, mình đi chạy bộ đi!"], ["白家月", "你跑步跑得比我快，我们能一起跑吗？", "Nǐ pǎobù pǎo de bǐ wǒ kuài, wǒmen néng yìqǐ pǎo ma?", "Cậu chạy nhanh hơn mình, chúng mình chạy cùng nhau được không?"], ["李文", "可以的，我慢慢跑，等着你。", "Kěyǐ de, wǒ mànmàn pǎo, děng zhe nǐ.", "Được mà, mình chạy chậm thôi, đợi cậu."], ["白家月", "好吧。你真爱跑步啊！", "Hǎo ba. Nǐ zhēn ài pǎobù a!", "Thôi được. Cậu mê chạy bộ thật đấy!"], ["李文", "我从小就经常跟爸爸跑步，跑步能让人快乐！", "Wǒ cóngxiǎo jiù jīngcháng gēn bàba pǎobù, pǎobù néng ràng rén kuàilè!", "Từ nhỏ mình đã hay chạy bộ cùng bố, chạy bộ khiến người ta vui vẻ!"], ["白家月", "好，那我准备一下。", "Hǎo, nà wǒ zhǔnbèi yíxià.", "Được, vậy mình chuẩn bị một chút."], ["李文", "我现在坐地铁去找你，一会儿楼下见。", "Wǒ xiànzài zuòdìtiě qù zhǎo nǐ, yíhuìr lóuxià jiàn.", "Giờ mình đi tàu điện ngầm đến chỗ cậu, lát gặp nhau dưới tầng nhé."]]}, {"ten": "Bài khoá 4 · Đọc hiểu", "mo": "Chạy bộ cùng Lý Văn", "doan": true, "loi": [["白家月", "前几天天气不好，我没走路，每天坐两站地铁去学校。", "Qián jǐ tiān tiānqì bù hǎo, wǒ méi zǒu lù, měitiān zuò liǎng zhàn dìtiě qù xuéxiào.", "Mấy hôm trước thời tiết không tốt, tôi không đi bộ mà mỗi ngày đi hai trạm tàu điện ngầm đến trường."], ["白家月", "今天是个大晴天，李文让我跟他去外面跑步。", "Jīntiān shì gè dà qíngtiān, Lǐ Wén ràng wǒ gēn tā qù wàimiàn pǎobù.", "Hôm nay là một ngày nắng đẹp, Lý Văn rủ tôi cùng ra ngoài chạy bộ."], ["白家月", "他小时候经常跑步，跑得比我快，但是他会等我。", "Tā xiǎoshíhou jīngcháng pǎobù, pǎo de bǐ wǒ kuài, dànshì tā huì děng wǒ.", "Hồi nhỏ cậu ấy thường xuyên chạy bộ, chạy nhanh hơn tôi, nhưng cậu ấy sẽ đợi tôi."], ["白家月", "跟李文一起跑步，我好高兴啊！", "Gēn Lǐ Wén yìqǐ pǎobù, wǒ hǎo gāoxìng a!", "Được chạy bộ cùng Lý Văn, tôi vui quá!"]]}], "13": [{"ten": "Bài khoá 1", "loi": [["白家月", "时间过得真快啊！新年就要到了。", "Shíjiān guò de zhēn kuài a! Xīnnián jiù yào dào le.", "Thời gian trôi nhanh thật! Sắp đến năm mới rồi."], ["陈天中", "这一年王老师教我们中文，每天工作都很累。", "Zhè yì nián Wáng lǎoshī jiāo wǒmen Zhōngwén, měi tiān gōngzuò dōu hěn lèi.", "Năm nay cô Vương dạy chúng mình tiếng Trung, ngày nào làm việc cũng rất mệt."], ["白家月", "是啊，她教得很好。因为她，我们都非常爱上中文课。", "Shì a, tā jiāo de hěn hǎo. Yīnwèi tā, wǒmen dōu fēicháng ài shàng Zhōngwénkè.", "Đúng vậy, cô dạy rất hay. Nhờ cô mà chúng mình đều rất thích giờ học tiếng Trung."], ["陈天中", "我们给她准备个新年礼物吧。你觉得送给她什么好呢？", "Wǒmen gěi tā zhǔnbèi ge xīnnián lǐwù ba. Nǐ juéde sòng gěi tā shénme hǎo ne?", "Chúng mình chuẩn bị cho cô một món quà năm mới đi. Cậu thấy tặng cô gì thì hay?"], ["白家月", "王老师喜欢花，就送给她花吧。", "Wáng lǎoshī xǐhuan huā, jiù sòng gěi tā huā ba.", "Cô Vương thích hoa, vậy tặng hoa cho cô đi."], ["陈天中", "那我们去花店看看，现在买花的人多，希望花店还有漂亮的花。", "Nà wǒmen qù huādiàn kànkan, xiànzài mǎi huā de rén duō, xīwàng huādiàn hái yǒu piàoliang de huā.", "Vậy chúng mình đến cửa hàng hoa xem thử, bây giờ nhiều người mua hoa, hi vọng cửa hàng vẫn còn hoa đẹp."]]}, {"ten": "Bài khoá 2", "loi": [["白家月", "王老师，今天的词比昨天多了十个。", "Wáng lǎoshī, jīntiān de cí bǐ zuótiān duōle shí gè.", "Cô Vương ơi, từ mới hôm nay nhiều hơn hôm qua mười từ."], ["王一飞", "是啊！你们都学会了吗？", "Shì a! Nǐmen dōu xuéhuìle ma?", "Đúng vậy! Các em đều học thuộc cả chưa?"], ["安妮", "学会了，没有问题。", "Xuéhuì le, méiyǒu wèntí.", "Học thuộc rồi ạ, không vấn đề gì."], ["王一飞", "好。现在我来说，你们在本子上面写。", "Hǎo. Xiànzài wǒ lái shuō, nǐmen zài běnzi shàngmiàn xiě.", "Tốt. Bây giờ cô đọc, các em viết vào vở nhé."], ["王一飞", "同学们，“洗手间”的“间”字写错了，它的里面是“日”，不是“口”。", "Tóngxuémen, “xǐshǒujiān” de “jiān” zì xiěcuò le, tā de lǐmiàn shì “rì”, bú shì “kǒu”.", "Các em ơi, chữ “间” trong “洗手间” viết sai rồi, bên trong nó là chữ “日”, không phải “口”."], ["白家月", "“日”比“口”多一笔，写“口”就是“问题”的“问”了。", "“Rì” bǐ “kǒu” duō yì bǐ, xiě “kǒu” jiù shì “wèntí” de “wèn” le.", "Chữ “日” nhiều hơn chữ “口” một nét, viết “口” thì thành chữ “问” trong “问题” rồi."], ["王一飞", "没错，你说得很对。", "Méi cuò, nǐ shuō de hěn duì.", "Đúng rồi, em nói rất đúng."]]}, {"ten": "Bài khoá 3", "loi": [["安妮", "家月，你觉得这个本子怎么样？", "Jiāyuè, nǐ juéde zhège běnzi zěnmeyàng?", "Gia Nguyệt, cậu thấy quyển vở này thế nào?"], ["白家月", "很漂亮，多少钱一个？", "Hěn piàoliang, duōshao qián yí gè?", "Đẹp lắm, bao nhiêu tiền một quyển?"], ["安妮", "比我们一起买的那个本子贵一点儿。", "Bǐ wǒmen yìqǐ mǎi de nàge běnzi guì yìdiǎnr.", "Đắt hơn quyển vở chúng mình mua cùng nhau một chút."], ["白家月", "这么漂亮的本子，不可能贵一点儿吧？", "Zhème piàoliang de běnzi, bù kěnéng guì yìdiǎnr ba?", "Quyển vở đẹp thế này, không thể chỉ đắt hơn một chút chứ?"], ["安妮", "我是上网买的，真没那么贵。我买了两个，送你一个。", "Wǒ shì shàngwǎng mǎi de, zhēn méi nàme guì. Wǒ mǎile liǎng gè, sòng nǐ yí gè.", "Mình mua trên mạng, thật sự không đắt thế đâu. Mình mua hai quyển, tặng cậu một quyển."], ["白家月", "谢谢！那我送给你什么呢？", "Xièxie! Nà wǒ sòng gěi nǐ shénme ne?", "Cảm ơn cậu! Vậy mình tặng cậu gì đây?"], ["安妮", "咖啡杯吧，我最喜欢喝咖啡了。", "Kāfēibēi ba, wǒ zuì xǐhuan hē kāfēi le.", "Cốc cà phê nhé, mình thích uống cà phê nhất."], ["白家月", "好，那样我们就都有新年礼物了！", "Hǎo, nàyàng wǒmen jiù dōu yǒu xīnnián lǐwù le!", "Được, như vậy chúng mình đều có quà năm mới rồi!"]]}, {"ten": "Bài khoá 4 · Đọc hiểu", "mo": "Quà năm mới", "doan": true, "loi": [["白家月", "新年就要到了，安妮送给我一个新本子。", "Xīnnián jiù yào dào le, Ānnī sòng gěi wǒ yí ge xīn běnzi.", "Năm mới sắp đến rồi, Annie tặng tôi một quyển vở mới."], ["白家月", "她告诉我是在网上买的，比我的本子贵一点儿。", "Tā gàosu wǒ shì zài wǎngshang mǎi de, bǐ wǒ de běnzi guì yìdiǎnr.", "Bạn ấy nói với tôi là mua trên mạng, đắt hơn quyển vở của tôi một chút."], ["白家月", "我们班同学也送了王老师漂亮的花，希望她高高兴兴地过个新年。", "Wǒmen bān tóngxué yě sòngle Wáng lǎoshī piàoliang de huā, xīwàng tā gāogāoxìngxìng de guò ge xīnnián.", "Các bạn lớp tôi cũng tặng cô Vương những bông hoa thật đẹp, mong cô đón một năm mới thật vui vẻ."]]}], "14": [{"ten": "Bài khoá 1", "loi": [["李文", "王老师，你家楼下站着一个人。", "Wáng lǎoshī, nǐ jiā lóuxià zhàn zhe yí gè rén.", "Cô Vương, dưới nhà cô có một người đang đứng."], ["王一飞", "我家楼下？我看看。", "Wǒjiā lóuxià? Wǒ kànkan.", "Dưới nhà cô à? Để cô xem."], ["李文", "那个人穿着黑色的裤子，手里还拿着一个黑色的包。", "Nàge rén chuān zhe hēisè de kùzi, shǒu li hái ná zhe yí gè hēisè de bāo.", "Người đó mặc quần đen, tay còn cầm một chiếc túi đen."], ["王一飞", "我看见那个人了，他是我的男朋友。", "Wǒ kànjiàn nàge rén le, tā shì wǒ de nánpéngyou.", "Cô thấy người đó rồi, anh ấy là bạn trai cô."], ["李文", "我们快过去吧。", "Wǒmen kuài guoqù ba.", "Chúng ta mau qua đó đi."]]}, {"ten": "Bài khoá 2", "loi": [["王一飞", "同乐，真是你啊！上次打电话，你说有时间过来看我，没想到这么快就来了！", "Tónglè, zhēnshì nǐ a! Shàngcì dǎ diànhuà, nǐ shuō yǒu shíjiān guolái kàn wǒ, méi xiǎngdào zhème kuài jiù lái le!", "Đồng Lạc, đúng là anh rồi! Lần trước gọi điện anh nói có thời gian sẽ qua thăm em, không ngờ đến nhanh thế!"], ["杨同乐", "就要过年了，你一个人在这儿多没意思啊，所以我就早早过来了。", "Jiùyào guonián le, nǐ yí gè rén zài zhèr duō méiyìsi a, suǒyǐ wǒ jiù zǎozǎo guolái le.", "Sắp Tết rồi, em ở đây một mình buồn biết bao, nên anh đến sớm."], ["王一飞", "你能来，我太高兴了！", "Nǐ néng lái, wǒ tài gāoxìng le!", "Anh đến được, em vui quá!"], ["杨同乐", "一飞，你旁边这位是？", "Yīfēi, nǐ pángbiān zhè wèi shì?", "Nhất Phi, vị bên cạnh em là...?"], ["王一飞", "同乐，这是李文，他在我们学校学医。李文，这是我男朋友杨同乐。", "Tónglè, zhè shì Lǐ Wén, tā zài wǒmen xuéxiào xuéyī. Lǐ Wén, zhè shì wǒ nánpéngyou Yáng Tónglè.", "Đồng Lạc, đây là Lý Văn, cậu ấy học y ở trường em. Lý Văn, đây là bạn trai cô, Dương Đồng Lạc."], ["杨同乐", "李文，很高兴认识你！", "Lǐ Wén, hěn gāoxìng rènshi nǐ!", "Lý Văn, rất vui được quen biết em!"], ["李文", "认识你我也很高兴！我家就在前面那个楼，有时间来玩儿。", "Rènshi nǐ wǒ yě hěn gāoxìng! Wǒjiā jiù zài qiánmiàn nàge lóu, yǒu shíjiān lái wánr.", "Em cũng rất vui được quen anh! Nhà em ở ngay tòa nhà phía trước, có thời gian anh qua chơi nhé."]]}, {"ten": "Bài khoá 3", "loi": [["杨同乐", "一飞，你住的房子真不错，很大，离学校也不远。", "Yīfēi, nǐ zhù de fángzi zhēn búcuò, hěn dà, lí xuéxiào yě bù yuǎn.", "Nhất Phi, nhà em ở đẹp thật, rộng, lại không xa trường."], ["王一飞", "是啊！我楼下还住着一家中国人，他们人很好。", "Shì a! Wǒ lóuxià hái zhù zhe yìjiā Zhōngguó rén, tāmen rén hěn hǎo.", "Đúng vậy! Dưới tầng còn có một gia đình người Trung Quốc, họ tốt lắm."], ["杨同乐", "这样你有事情就可以找他们帮忙。", "Zhèyàng nǐ yǒu shìqing jiù kěyǐ zhǎo tāmen bāngmáng.", "Như vậy em có việc gì thì có thể nhờ họ giúp."], ["王一飞", "对，我也帮他们家的小孩儿学中文。", "Duì, wǒ yě bāng tāmen jiā de xiǎoháir xué Zhōngwén.", "Vâng, em cũng giúp con nhà họ học tiếng Trung."], ["杨同乐", "我记得你跟我说过，是个女孩儿，学得也很好。", "Wǒ jìde nǐ gēn wǒ shuō guo, shì gè nǚháir, xué de yě hěn hǎo.", "Anh nhớ em từng kể là một bé gái, học cũng rất giỏi."], ["王一飞", "没错，她经常跑上来找我玩儿。", "Méicuò, tā jīngcháng pǎoshànglái zhǎo wǒ wánr.", "Đúng rồi, bé hay chạy lên tìm em chơi."], ["杨同乐", "你问问他们什么时候有时间，我请他们吃个饭。", "Nǐ wènwen tāmen shénme shíhou yǒu shíjiān, wǒ qǐng tāmen chī gè fàn.", "Em hỏi xem khi nào họ rảnh, anh mời họ một bữa cơm."]]}, {"ten": "Bài khoá 4 · Đọc hiểu", "mo": "Bạn trai tôi", "doan": true, "loi": [["王一飞", "我男朋友姓杨，叫杨同乐。", "Wǒ nánpéngyou xìng Yáng, jiào Yáng Tónglè.", "Bạn trai tôi họ Dương, tên là Dương Đồng Lạc."], ["王一飞", "他高个子、大眼睛，唱歌唱得很好，跳舞跳得也不错。", "Tā gāo gèzi, dà yǎnjing, chànggē chàng de hěn hǎo, tiàowǔ tiào de yě búcuò.", "Anh ấy dáng cao, mắt to, hát rất hay, nhảy cũng khá."], ["王一飞", "他和我姐姐一起工作，是姐姐介绍我们认识的。", "Tā hé wǒ jiějie yìqǐ gōngzuò, shì jiějie jièshào wǒmen rènshi de.", "Anh ấy làm việc cùng chị gái tôi, chính chị gái đã giới thiệu chúng tôi quen nhau."], ["王一飞", "他告诉我，从见到我的第一天开始，他就喜欢上我了。", "Tā gàosu wǒ, cóng jiàndào wǒ de dì-yī tiān kāishǐ, tā jiù xǐhuan shang wǒ le.", "Anh ấy nói với tôi rằng, ngay từ ngày đầu tiên gặp tôi, anh ấy đã thích tôi rồi."]]}], "15": [{"ten": "Bài khoá 1", "loi": [["王一飞", "考试就要开始了，请大家写上姓名，写好后就可以做题了。", "Kǎoshì jiù yào kāishǐ le, qǐng dàjiā xiě shàng xìngmíng, xiěhǎo hòu jiù kěyǐ zuò tí le.", "Bài thi sắp bắt đầu rồi, mời các em viết họ tên vào, viết xong là có thể làm bài."], ["白家月", "老师，我做完了。", "Lǎoshī, wǒ zuòwán le.", "Thưa cô, em làm xong rồi ạ."], ["陈天中", "老师，我也做完了。", "Lǎoshī, wǒ yě zuòwán le.", "Thưa cô, em cũng làm xong rồi ạ."], ["王一飞", "……对了，你们考完试想做什么？", "…… Duìle, nǐmen kǎowán shì xiǎng zuò shénme?", "…… À đúng rồi, thi xong các em muốn làm gì?"], ["白家月", "我很想去中国，虽然去过一次，但是很想再去一次。", "Wǒ hěn xiǎng qù Zhōngguó, suīrán qùguo yí cì, dànshì hěn xiǎng zài qù yí cì.", "Em rất muốn đi Trung Quốc, tuy đã đi một lần rồi nhưng em rất muốn đi thêm lần nữa."], ["王一飞", "不错，到中国后你就可以经常说中文了。", "Búcuò, dào Zhōngguó hòu nǐ jiù kěyǐ jīngcháng shuō Zhōngwén le.", "Hay đấy, đến Trung Quốc rồi em có thể thường xuyên nói tiếng Trung."]]}, {"ten": "Bài khoá 2", "loi": [["白家月", "考完试了，我现在可以出国旅游了。", "Kǎowán shì le, wǒ xiànzài kěyǐ chūguó lǚyóu le.", "Thi xong rồi, bây giờ mình có thể ra nước ngoài du lịch rồi."], ["李文", "你要去哪儿？", "Nǐ yào qù nǎr?", "Bạn định đi đâu?"], ["白家月", "我要再去一次北京。", "Wǒ yào zài qù yí cì Běijīng.", "Mình muốn đi Bắc Kinh thêm một lần nữa."], ["李文", "为什么还去北京？", "Wèi shénme hái qù Běijīng?", "Sao lại vẫn đi Bắc Kinh?"], ["白家月", "因为我想再吃一次烤鸭，再喝一次奶茶，再去北京大学看一次电影……", "Yīnwèi wǒ xiǎng zài chī yí cì kǎoyā, zài hē yí cì nǎichá, zài qù Běijīng Dàxué kàn yí cì diànyǐng……", "Vì mình muốn ăn vịt quay thêm một lần, uống trà sữa thêm một lần, đến Đại học Bắc Kinh xem phim thêm một lần nữa……"], ["李文", "你想做的事情很多啊！", "Nǐ xiǎng zuò de shìqing hěn duō a!", "Những việc bạn muốn làm nhiều thật đấy!"], ["白家月", "是啊，你看，我还在网上买好颐和园的门票了呢。", "Shì a, nǐ kàn, wǒ hái zài wǎngshang mǎihǎo Yíhé Yuán de ménpiào le ne.", "Đúng vậy, bạn xem này, mình còn mua sẵn vé vào cửa Di Hòa Viên trên mạng rồi đấy."], ["李文", "我的高中同学就在颐和园上班，可以让他给你好好介绍介绍。", "Wǒ de gāozhōng tóngxué jiù zài Yíhé Yuán shàngbān, kěyǐ ràng tā gěi nǐ hǎohǎo jièshào jièshào.", "Bạn học cấp 3 của mình làm việc ngay ở Di Hòa Viên, có thể nhờ cậu ấy giới thiệu kỹ cho bạn."], ["白家月", "太好了！出门旅游，多个朋友多条路。", "Tài hǎo le! Chūmén lǚyóu, duō gè péngyou duō tiáo lù.", "Tuyệt quá! Đi xa du lịch, thêm một người bạn là thêm một con đường."]]}, {"ten": "Bài khoá 3", "loi": [["白家月", "李文，你有一年没回国了吧？", "Lǐ Wén, nǐ yǒu yì nián méi huí guó le ba?", "Lý Văn, cậu đã một năm chưa về nước rồi nhỉ?"], ["李文", "不到一年。我六月的时候回去了一次。", "Bú dào yì nián. Wǒ Liùyuè de shíhou huíqùle yí cì.", "Chưa đến một năm. Hồi tháng Sáu mình đã về một lần."], ["白家月", "我怎么忘了？还是我送你去的机场呢。", "Wǒ zěnme wàng le? Hái shì wǒ sòng nǐ qù de jīchǎng ne.", "Sao mình lại quên nhỉ? Chính mình còn tiễn cậu ra sân bay mà."], ["李文", "是啊。", "Shì a.", "Đúng vậy."], ["白家月", "我记得你那次的机票很便宜。", "Wǒ jìde nǐ nà cì de jīpiào hěn piányi.", "Mình nhớ lần đó vé máy bay của cậu rất rẻ."], ["李文", "没错，可能因为那个时候去北京的人不多吧。", "Méi cuò, kěnéng yīnwèi nàge shíhou qù Běijīng de rén bù duō ba.", "Đúng rồi, có lẽ vì lúc đó người đi Bắc Kinh không nhiều."], ["白家月", "这次的机票虽然有点儿贵，但想到就要飞北京了，我还是很高兴的。", "Zhè cì de jīpiào suīrán yǒudiǎnr guì, dàn xiǎngdào jiù yào fēi Běijīng le, wǒ hái shì hěn gāoxìng de.", "Vé máy bay lần này tuy hơi đắt, nhưng nghĩ đến sắp được bay đi Bắc Kinh, mình vẫn rất vui."]]}, {"ten": "Bài khoá 4 · Đọc hiểu", "mo": "Nhật ký của Lý Văn", "doan": true, "loi": [["李文", "我六月的时候回过一次北京，现在有半年多没回去了，我有点儿想家。", "Wǒ Liùyuè de shíhou huíguo yí cì Běijīng, xiànzài yǒu bàn nián duō méi huíqù le, wǒ yǒudiǎnr xiǎng jiā.", "Hồi tháng Sáu tôi đã về Bắc Kinh một lần, giờ đã hơn nửa năm chưa về rồi, tôi hơi nhớ nhà."], ["李文", "就要过年了，我要回家过年。", "Jiù yào guònián le, wǒ yào huí jiā guònián.", "Sắp đến Tết rồi, tôi sẽ về nhà ăn Tết."], ["李文", "家月这次也要去北京，我们都是星期五的飞机。", "Jiāyuè zhè cì yě yào qù Běijīng, wǒmen dōu shì Xīngqīwǔ de fēijī.", "Lần này Gia Nguyệt cũng đi Bắc Kinh, chúng tôi đều bay chuyến thứ Sáu."], ["李文", "家月说我们好像小鸟，一起飞到北京，再一起飞回这里。", "Jiāyuè shuō wǒmen hǎoxiàng xiǎoniǎo, yìqǐ fēidào Běijīng, zài yìqǐ fēihuí zhèlǐ.", "Gia Nguyệt nói chúng tôi giống như những chú chim nhỏ, cùng bay đến Bắc Kinh, rồi lại cùng bay về đây."]]}]};
+const VD = {"1|就": ["下了飞机，我就给你打电话。", "Xià le fēijī, wǒ jiù gěi nǐ dǎ diànhuà.", "Xuống máy bay, tôi liền gọi cho bạn ngay."], "1|给": ["妈妈给我一个苹果。", "Māma gěi wǒ yí gè píngguǒ.", "Mẹ cho tôi một quả táo."], "1|让": ["妈妈让我回家。", "Māma ràng wǒ huíjiā.", "Mẹ bảo tôi về nhà."], "1|接": ["我去接女儿。", "Wǒ qù jiē nǚ'ér.", "Tôi đi đón con gái."], "1|次": ["上次你去哪儿旅游了？", "Shàngcì nǐ qù nǎr lǚyóu le?", "Lần trước bạn đi đâu du lịch?"], "1|旅游": ["我们想去北京旅游。", "Wǒmen xiǎng qù Běijīng lǚyóu.", "Chúng tôi muốn đi Bắc Kinh du lịch."], "1|帮忙": ["来帮我个忙！", "Lái bāng wǒ gè máng!", "Đến giúp tôi một tay!"], "1|不好意思": ["不好意思，可以帮我开一下门吗？", "Bùhǎoyìsī, kěyǐ bāng wǒ kāi yíxià mén ma?", "Xin lỗi, có thể mở cửa giúp tôi một chút không?"], "1|已经": ["你们不是已经去过一次北京了吗？", "Nǐmen bú shì yǐjīng qù guo yícì Běijīng le ma?", "Chẳng phải các bạn đã đến Bắc Kinh một lần rồi sao?"], "1|那": ["那我们在办公室等他吧。", "Nà wǒmen zài bàngōngshì děng tā ba.", "Vậy chúng ta đợi anh ấy ở văn phòng nhé."], "1|介绍": ["王一飞给我们介绍了很多东西。", "Wáng Yīfēi gěi wǒmen jièshào le hěnduō dōngxi.", "Vương Nhất Phi đã giới thiệu cho chúng tôi rất nhiều thứ."], "1|有时": ["有时我觉得中文很难。", "Yǒushí wǒ juéde Zhōngwén hěn nán.", "Có lúc tôi thấy tiếng Trung rất khó."], "1|懂": ["他说了很多，我们都听不懂。", "Tā shuō le hěnduō, wǒmen dōu tīngbùdǒng.", "Anh ấy nói rất nhiều, chúng tôi đều nghe không hiểu."], "1|意思": ["不好意思，我不太懂你的意思。", "Bùhǎoyìsī, wǒ bú tài dǒng nǐ de yìsi.", "Xin lỗi, tôi không hiểu lắm ý của bạn."], "1|北京烤鸭": ["这是我第一次吃北京烤鸭。", "Zhè shì wǒ dìyícì chī běijīngkǎoyā.", "Đây là lần đầu tiên tôi ăn vịt quay Bắc Kinh."], "2|公交车": ["这儿有到北京大学的公交车吗？", "Zhèr yǒu dào Běijīng Dàxué de gōngjiāochē ma?", "Ở đây có xe buýt đến Đại học Bắc Kinh không?"], "2|但": ["我给他们打个电话，但他们没接。", "Wǒ gěi tāmen dǎ gè diànhuà, dàn tāmen méi jiē.", "Tôi gọi điện cho họ, nhưng họ không nghe máy."], "2|车站": ["公交车站不是在学校后面吗？", "Gōngjiāochēzhàn bú shì zài xuéxiào hòumiàn ma?", "Trạm xe buýt chẳng phải ở phía sau trường sao?"], "2|远": ["那个饭馆有点儿远。", "Nàge fànguǎn yǒudiǎnr yuǎn.", "Nhà hàng đó hơi xa."], "2|打车": ["他们打车去北京。", "Tāmen dǎchē qù Běijīng.", "Họ bắt taxi đi Bắc Kinh."], "2|还是": ["你喝茶还是喝咖啡？", "Nǐ hēchá háishi hēkāfēi?", "Bạn uống trà hay uống cà phê?"], "2|啊": ["北京大学真大啊！", "Běijīng Dàxué zhēn dà a!", "Đại học Bắc Kinh rộng thật đấy!"], "2|万": ["我大学有两万多个学生。", "Wǒ dàxué yǒu liǎngwànduō gè xuésheng.", "Trường đại học của tôi có hơn hai vạn sinh viên."], "2|名": ["我们班有三名中国学生。", "Wǒmen bān yǒu sānmíng Zhōngguó xuésheng.", "Lớp chúng tôi có ba học sinh Trung Quốc."], "2|网上": ["你们常在网上购物吗？", "Nǐmen cháng zài wǎngshang gòuwù ma?", "Các bạn có thường mua sắm trên mạng không?"], "2|外国": ["北京大学有三千多名外国学生。", "Běijīng Dàxué yǒu sānqiānduōmíng wàiguó xuésheng.", "Đại học Bắc Kinh có hơn ba nghìn sinh viên nước ngoài."], "2|间": ["那边还有一间，我们过去看看吧。", "Nàbiān háiyǒu yìjiān, wǒmen guoqù kànkan ba.", "Bên kia còn một phòng nữa, chúng ta qua xem đi."], "2|教室": ["教室里没有人。", "Jiàoshì lǐ méiyǒu rén.", "Trong phòng học không có ai."], "2|票": ["我在网上买了一张电影票。", "Wǒ zài wǎngshang mǎi le yìzhāng diànyǐngpiào.", "Tôi đã mua một vé xem phim trên mạng."], "2|别": ["还是别去看电影了，今天的电影票很贵。", "Háishi bié qù kàn diànyǐng le, jīntiān de diànyǐngpiào hěn guì.", "Thôi đừng đi xem phim nữa, vé xem phim hôm nay đắt lắm."], "2|过来": ["过来一下，我想跟你谈这件事。", "Guòlái yíxià, wǒ xiǎng gēn nǐ tán zhè jiàn shì.", "Qua đây một chút, tôi muốn nói với bạn chuyện này."], "3|回来": ["你今天几点回来？", "Nǐ jīntiān jǐdiǎn huílái?", "Hôm nay mấy giờ bạn về?"], "3|这么": ["今天这么热！", "Jīntiān zhème rè!", "Hôm nay nóng thế!"], "3|完": ["这本书我看完了。", "Zhè běnshū wǒ kàn wán le.", "Quyển sách này tôi đọc xong rồi."], "3|一起": ["明天我们一起吃饭吧。", "Míngtiān wǒmen yìqǐ chīfàn ba.", "Ngày mai chúng ta cùng đi ăn cơm nhé."], "3|出去": ["他们出去玩了，不知道什么时候回来。", "Tāmen chūqùwán le, bù zhīdào shénme shíhou huílái.", "Họ ra ngoài chơi rồi, không biết khi nào về."], "3|洗": ["吃饭前要先洗洗手。", "Chīfàn qián yào xiān xǐxi shǒu.", "Trước khi ăn phải rửa tay trước."], "3|自己": ["这些菜都是你自己做的吗？", "Zhèxiē cài dōu shì nǐ zìjǐ zuò de ma?", "Những món này đều do bạn tự nấu à?"], "3|拿": ["杯子在桌子上，你自己去拿吧。", "Bēizi zài zhuōzi shang, nǐ zìjǐ qù ná ba.", "Cốc ở trên bàn, bạn tự đi lấy nhé."], "3|手": ["快去洗洗手吧。", "Kuài qù xǐxi shǒu ba.", "Mau đi rửa tay đi."], "3|为什么": ["为什么今天没上班？——因为生病了。", "Wèishénme jīntiān méi shàngbān? —— yīnwèi shēngbìng le.", "Sao hôm nay không đi làm? — Vì bị ốm."], "3|不错": ["去西安也不错，西安有很多好玩的地方。", "Qù Xī'ān yě búcuò, Xī'ān yǒu hěnduō hǎowán de dìfang.", "Đi Tây An cũng hay, Tây An có nhiều chỗ vui."], "3|送": ["妈妈每天都送我去学校。", "Māma měitiān dōu sòng wǒ qù xuéxiào.", "Ngày nào mẹ cũng đưa tôi đến trường."], "3|回去": ["医院打来电话，让他回去上班。", "Yīyuàn dǎ lái diànhuà, ràng tā huíqù shàngbān.", "Bệnh viện gọi điện đến, bảo anh ấy quay về làm việc."], "3|每": ["他每天都上班，周末也是。", "Tā měitiān dōu shàngbān, zhōumò yě shì.", "Ngày nào anh ấy cũng đi làm, cuối tuần cũng vậy."], "3|累": ["今天工作太累了，现在只想休息休息。", "Jīntiān gōngzuò tài lèi le, xiànzài zhǐ xiǎng xiūxi xiūxi.", "Hôm nay làm việc mệt quá, giờ chỉ muốn nghỉ ngơi."], "4|过": ["我去过北京。", "Wǒ qù guo Běijīng.", "Tôi đã từng đến Bắc Kinh."], "4|商场": ["上周我去过这家商场。", "Shàngzhōu wǒ qù guo zhè jiā shāngchǎng.", "Tuần trước tôi đã đến trung tâm thương mại này."], "4|进去": ["我看到小王进那间房去了。", "Wǒ kàndào xiǎo wáng jìn nà jiān fáng qù le.", "Tôi thấy Tiểu Vương đi vào căn phòng đó rồi."], "4|条": ["我想买条裤子。", "Wǒ xiǎng mǎi tiáo kùzi.", "Tôi muốn mua một chiếc quần."], "4|裤子": ["我们进去买条裤子。", "Wǒmen jìnqù mǎi tiáo kùzi.", "Chúng ta vào trong mua một chiếc quần đi."], "4|白色": ["我有很多白色的衣服。", "Wǒ yǒu hěnduō báisè de yīfu.", "Tôi có rất nhiều quần áo màu trắng."], "4|因为": ["我喜欢这个人，因为他很帅。", "Wǒ xǐhuan zhège rén, yīnwèi tā hěn shuài.", "Tôi thích người này vì anh ấy rất đẹp trai."], "4|试": ["这条白色的裤子很好看，我可以试试吗？", "Zhè tiáo báisè de kùzi hěn hǎokàn, wǒ kěyǐ shìshi ma?", "Chiếc quần trắng này đẹp quá, tôi thử được không?"], "4|红色": ["试试这条红色的吧。", "Shìshi zhè tiáo hóngsè de ba.", "Thử chiếc màu đỏ này đi."], "4|所以": ["因为下雨，所以我们打出租车去。", "Yīnwèi xiàyǔ, suǒyǐ wǒmen dǎ chūzūchē qù.", "Vì trời mưa nên chúng tôi đi taxi."], "4|书包": ["我想买个新书包。", "Wǒ xiǎng mǎi gè xīn shūbāo.", "Tôi muốn mua một chiếc cặp sách mới."], "4|过去": ["那边有很多人，我们过去看看吧。", "Nàbiān yǒu hěnduō rén, wǒmen guoqù kànkan ba.", "Bên kia đông người lắm, chúng ta qua đó xem thử đi."], "4|绿色": ["我觉得绿色的更好看。", "Wǒ juéde lǜsè de gènghǎo kàn.", "Tôi thấy màu xanh lá đẹp hơn."], "4|黑色": ["你已经有一条黑色的裤子了。", "Nǐ yǐjīng yǒu yìtiáo hēisè de kùzi le.", "Bạn đã có một chiếc quần màu đen rồi."], "4|更": ["我很高，我哥哥更高。", "Wǒ hěn gāo, wǒ gēge gèng gāo.", "Tôi cao, anh trai tôi còn cao hơn."], "4|颜色": ["你买的裤子是什么颜色的？", "Nǐ mǎi de kùzi shì shénme yánsè de?", "Chiếc quần bạn mua màu gì?"], "5|快": ["你快点儿吧，我在外面了。", "Nǐ kuàidiǎnr ba, wǒ zài wàimiàn le.", "Cậu nhanh lên chút đi, tớ ở bên ngoài rồi."], "5|下来": ["家月，快下来吧！", "Jiāyuè, kuài xiàlái ba!", "Gia Nguyệt, mau xuống đây đi!"], "5|上来": ["还有时间，你上来吧。", "Háiyǒu shíjiān, nǐ shànglái ba.", "Vẫn còn thời gian, cậu lên đây đi."], "5|上去": ["我不上去了，就在下面等你。", "Wǒ bú shàngqù le, jiù zài xiàmiàn děng nǐ.", "Tớ không lên đâu, tớ đợi cậu ở dưới."], "5|下面": ["小狗在桌子下面。", "Xiǎogǒu zài zhuōzi xiàmiàn.", "Con chó con ở dưới gầm bàn."], "5|等": ["我们在等公交车。", "Wǒmen zài děng gōngjiāochē.", "Chúng tôi đang đợi xe buýt."], "5|一会儿": ["我还没下班，让他们等一会儿吧。", "Wǒ hái méi xiàbān, ràng tāmen děng yíhuìr ba.", "Tôi chưa tan làm, bảo họ đợi một lát nhé."], "5|下去": ["那我一会儿就下去。", "Nà wǒ yíhuìr jiù xiàqù.", "Vậy lát nữa tớ xuống ngay."], "5|进来": ["姐姐进来的时候，弟弟还在睡觉。", "Jiějie jìnlái de shíhou, dìdi hái zài shuìjiào.", "Lúc chị vào, em trai vẫn đang ngủ."], "5|爷爷": ["我常跟爷爷去超市买菜。", "Wǒ cháng gēn yéye qù chāoshì mǎicài.", "Tôi thường cùng ông đi siêu thị mua rau."], "5|奶奶": ["我奶奶今年八十多岁了。", "Wǒ nǎinai jīnnián bāshíduōsuì le.", "Năm nay bà tôi hơn 80 tuổi rồi."], "5|礼物": ["这是送你们的礼物。", "Zhè shì sòng nǐmen de lǐwù.", "Đây là quà tặng các bạn."], "5|准备": ["我们都准备好了。", "Wǒmen dōu zhǔnbèi hǎo le.", "Chúng tôi đều chuẩn bị xong rồi."], "5|奶茶": ["我还没喝过这么好喝的奶茶。", "Wǒ hái méi hē guo zhème hǎohē de nǎichá.", "Tôi chưa từng uống trà sữa ngon thế này."], "5|跟": ["我一会儿跟妈妈去商场买衣服。", "Wǒ yíhuìr gēn māma qù shāngchǎng mǎi yīfu.", "Lát nữa tôi cùng mẹ đi trung tâm thương mại mua quần áo."], "5|走": ["他们走回公司了，你找他们有什么事吗？", "Tāmen zǒu huí gōngsī le, nǐ zhǎo tāmen yǒu shénme shì ma?", "Họ đi bộ về công ty rồi, cậu tìm họ có việc gì?"], "5|酒店": ["你看见他们走进酒店去了吗？", "Nǐ kànjiàn tāmen zǒujìn jiǔdiàn qù le ma?", "Cậu có thấy họ đi vào khách sạn không?"], "6|生日": ["生日快乐！", "Shēngrì kuàilè!", "Chúc mừng sinh nhật!"], "6|忘": ["小明的生日是什么时候？我忘了。", "Xiǎomíng de shēngrì shì shénme shíhou? Wǒ wàng le.", "Sinh nhật Tiểu Minh là khi nào nhỉ? Tôi quên mất rồi."], "6|画": ["我喜欢画画。", "Wǒ xǐhuan huà huàr.", "Tôi thích vẽ tranh."], "6|画笔": ["我有很多画笔。", "Wǒ yǒu hěnduō huàbǐ.", "Tôi có rất nhiều bút vẽ."], "6|蛋糕": ["爸爸给小雪买了个生日蛋糕。", "Bàba gěi Xiǎoxuě mǎi le gè shēngrì dàngāo.", "Bố mua cho Tiểu Tuyết một chiếc bánh sinh nhật."], "6|快乐": ["生日快乐！新年快乐！", "Shēngrì kuàilè! Xīnniánkuàilè!", "Chúc mừng sinh nhật! Chúc mừng năm mới!"], "6|打开": ["打开看看，你喜欢这个礼物吗？", "Dǎkāi kànkan, nǐ xǐhuan zhège lǐwù ma?", "Mở ra xem đi, con có thích món quà này không?"], "6|长": ["这条裤子太长了，他不能穿。", "Zhè tiáo kùzi tài zhǎng le, tā bù néng chuān.", "Chiếc quần này dài quá, anh ấy không mặc được."], "6|鱼": ["这条鱼真好看。", "Zhè tiáo yú zhēn hǎokàn.", "Con cá này đẹp thật."], "6|肉": ["我喜欢吃肉。", "Wǒ xǐhuan chī ròu.", "Tôi thích ăn thịt."], "6|过": ["我很喜欢过生日。", "Wǒ hěn xǐhuan guoshēngrì.", "Tôi rất thích tổ chức sinh nhật."], "6|地": ["我要舒服舒服地睡一觉。", "Wǒ yào shūfu shūfu dì shuìyíjiào.", "Tôi muốn ngủ một giấc thật thoải mái."], "6|床": ["美美的床很可爱。", "Měiměi de chuáng hěn kěài.", "Chiếc giường của Mỹ Mỹ rất đáng yêu."], "6|舒服": ["我要舒服舒服地睡一觉。", "Wǒ yào shūfu shūfu dì shuìyíjiào.", "Tôi muốn ngủ một giấc thật thoải mái."], "7|从": ["从家到公司需要30分钟。", "Cóng jiā dào gōngsī xūyào 30 fēnzhōng.", "Từ nhà đến công ty mất 30 phút."], "7|往": ["往前走。", "Wǎngqiánzǒu.", "Đi thẳng về phía trước."], "7|跑": ["他们跑得很快。", "Tāmen pǎo de hěn kuài.", "Họ chạy rất nhanh."], "7|打": ["你会打篮球吗？", "Nǐ huì dǎlánqiú ma?", "Bạn biết chơi bóng rổ không?"], "7|篮球": ["下课后我们会去打篮球。", "Xiàkèhòu wǒmen huì qù dǎlánqiú.", "Tan học chúng tôi sẽ đi chơi bóng rổ."], "7|运动": ["我们出去运动运动吧。", "Wǒmen chūqù yùndòng yùndòng ba.", "Chúng ta ra ngoài vận động một chút đi."], "7|踢": ["你踢得怎么样？", "Nǐ tī de zěnmeyàng?", "Bạn đá bóng thế nào?"], "7|足球": ["他踢足球踢得很好。", "Tā tīzúqiú tī de hěn hǎo.", "Anh ấy đá bóng rất giỏi."], "7|球": ["我们一起去打球吧。", "Wǒmen yìqǐ qù dǎqiú ba.", "Chúng ta cùng đi chơi bóng nhé."], "7|得": ["他说得太快了，我听不清楚。", "Tā shuō de tài kuài le, wǒ tīng bù qīngchǔ.", "Anh ấy nói nhanh quá, tôi nghe không rõ."], "7|跑步": ["我很喜欢跑步。", "Wǒ hěn xǐhuan pǎobù.", "Tôi rất thích chạy bộ."], "7|游泳": ["他游泳游了一个下午。", "Tā yóuyǒng yóu le yí gè xiàwǔ.", "Anh ấy bơi suốt một buổi chiều."], "7|游": ["小明游得很快。", "Xiǎomíng yóu de hěn kuài.", "Tiểu Minh bơi rất nhanh."], "7|爱好": ["你有什么爱好？", "Nǐ yǒu shénme àihào?", "Bạn có sở thích gì?"], "7|开始": ["电影几点开始？", "Diànyǐng jǐdiǎn kāishǐ?", "Mấy giờ phim bắt đầu?"], "8|手表": ["他送我的生日礼物是一块手表。", "Tā sòng wǒ de shēngrìlǐwù shì yíkuài shǒubiǎo.", "Quà sinh nhật anh ấy tặng tôi là một chiếc đồng hồ đeo tay."], "8|左边": ["左边的书是你的吧？", "Zuǒbiān de shū shì nǐ de ba?", "Sách bên trái là của bạn phải không?"], "8|比": ["红色的比白色的贵。", "Hóngsè de bǐ báisè de guì.", "Cái màu đỏ đắt hơn cái màu trắng."], "8|右边": ["饭馆右边就是一家奶茶店。", "Fànguǎn yòubiān jiùshì yìjiā nǎichá diàn.", "Bên phải quán ăn là một quán trà sữa."], "8|记得": ["今天是她的生日，但是我不记得。", "Jīntiān shì tā de shēngrì, dànshì wǒ bú jìde.", "Hôm nay là sinh nhật cô ấy, nhưng tôi không nhớ."], "8|爱情片": ["这个爱情片比那个电影怎么样？", "Zhège àiqíngpiàn bǐ nàge diànyǐng zěnmeyàng?", "Phim tình cảm này so với phim kia thì thế nào?"], "8|有意思": ["这个电影很有意思。", "Zhège diànyǐng hěn yǒuyìsi.", "Bộ phim này rất thú vị."], "8|点": ["你点这么多菜，能吃得完吗？", "Nǐ diǎn zhème duō cài, néng chīdewán ma?", "Bạn gọi nhiều món thế, ăn có hết không?"], "8|虽然": ["虽然这个很好看，但是我不太喜欢红色。", "Suīrán zhège hěn hǎokàn, dànshì wǒ bú tài xǐhuan hóngsè.", "Cái này tuy rất đẹp nhưng tôi không thích màu đỏ lắm."], "8|但是": ["他虽然才16岁，但是会说中文、英文和日文。", "Tā suīrán cái 16 suì, dànshì huì shuō Zhōngwén, yīngwén hé rìwén.", "Cậu ấy tuy mới 16 tuổi nhưng biết nói tiếng Trung, tiếng Anh và tiếng Nhật."], "8|花": ["我每天都花一个小时学习汉语。", "Wǒ měitiān dōu huā yí gè xiǎoshí xuéxí hànyǔ.", "Mỗi ngày tôi đều dành một tiếng để học tiếng Hán."], "8|妻子": ["他妻子非常漂亮。", "Tā qīzi fēicháng piàoliang.", "Vợ anh ấy rất xinh đẹp."], "8|丈夫": ["我丈夫来接我了。", "Wǒ zhàngfu lái jiē wǒ le.", "Chồng tôi đến đón tôi rồi."], "8|饭馆": ["这家饭馆几点开门？", "Zhè jiā fànguǎn jǐdiǎn kāimén?", "Quán ăn này mấy giờ mở cửa?"], "9|坏": ["妈妈上周买的苹果都坏了，别吃了。", "Māma shàngzhōu mǎi de píngguǒ dōu huài le, bié chī le.", "Chỗ táo mẹ mua tuần trước đều hỏng rồi, đừng ăn nữa."], "9|旁边": ["他旁边是一只小狗。", "Tā pángbiān shì yìzhī xiǎogǒu.", "Bên cạnh cậu ấy là một chú chó nhỏ."], "9|男孩儿": ["你看，旁边那个男孩儿就穿了这样的裤子。", "Nǐ kàn, pángbiān nàge nánháir jiù chuān le zhèyàng de kùzi.", "Em xem, cậu bé bên cạnh kia mặc loại quần như thế này."], "9|这样": ["我不想做这样的工作。", "Wǒ bù xiǎng zuò zhèyàng de gōngzuò.", "Tôi không muốn làm công việc như thế này."], "9|个子": ["他个子很高，打篮球打得很好。", "Tā gèzi hěn gāo, dǎlánqiú dǎ de hěn hǎo.", "Anh ấy rất cao, chơi bóng rổ rất giỏi."], "9|那么": ["这个菜没有我做的那么好吃。", "Zhège cài méiyǒu wǒ zuò de nàme hǎochī.", "Món này không ngon bằng món tôi nấu."], "9|高": ["哥哥很高，一米八多。", "Gēge hěn gāo, yìmǐ bā duō.", "Anh trai rất cao, hơn một mét tám."], "9|门口": ["我到公司门口了，你快下来吧。", "Wǒ dào gōngsī ménkǒu le, nǐ kuài xiàlái ba.", "Tôi đến cổng công ty rồi, bạn mau xuống đi."], "9|咖啡": ["我每天早上都喝一杯咖啡。", "Wǒ měitiān zǎoshang dōu hēyìbēi kāfēi.", "Sáng nào tôi cũng uống một cốc cà phê."], "9|离": ["公交站离学校有多远？", "Gōngjiāozhàn lí xuéxiào yǒu duō yuǎn?", "Trạm xe buýt cách trường bao xa?"], "9|近": ["学校很近，走路五分钟就到了。", "Xuéxiào hěn jìn, zǒulù wǔfēnzhōng jiù dào le.", "Trường rất gần, đi bộ năm phút là tới."], "9|走路": ["我们走路去吧，这样可以运动运动。", "Wǒmen zǒulù qù ba, zhèyàng kěyǐ yùndòng yùndòng.", "Chúng ta đi bộ đi, như vậy có thể vận động một chút."], "9|周": ["我们去北京两周。", "Wǒmen qù Běijīng liǎngzhōu.", "Chúng tôi đi Bắc Kinh hai tuần."], "10|开学": ["就要开学了，你们准备好东西了吗？", "Jiùyào kāixué le, nǐmen zhǔnbèi hǎo dōngxi le ma?", "Sắp khai giảng rồi, các em chuẩn bị đồ dùng xong chưa?"], "10|门": ["你的东西在门后面，自己去拿吧。", "Nǐ de dōngxi zài mén hòumiàn, zìjǐ qù ná ba.", "Đồ của con ở sau cửa, con tự đi lấy nhé."], "10|后面": ["他们在门后面。", "Tāmen zài mén hòumiàn.", "Họ ở phía sau cánh cửa."], "10|笔": ["你的笔在桌子上面。", "Nǐ de bǐ zài zhuōzi shangmiàn.", "Bút của bạn ở trên bàn."], "10|帮": ["小王帮老人过马路。", "Xiǎo wáng bāng lǎorén guo mǎlù.", "Tiểu Vương giúp cụ già qua đường."], "10|考试": ["明天就要考试了，你今天早点儿休息吧。", "Míngtiān jiùyào kǎoshì le, nǐ jīntiān zǎodiǎnr xiūxi ba.", "Ngày mai thi rồi, hôm nay con nghỉ sớm một chút nhé."], "10|词": ["这个词是什么意思？", "Zhège cí shì shénme yìsi?", "Từ này có nghĩa là gì?"], "10|本子": ["我的本子呢？——就在书包里。", "Wǒ de běnzi ne? —— jiù zài shūbāo lǐ.", "Vở của con đâu? — Ở ngay trong cặp sách đấy."], "10|错": ["这次考试我做错的比上次少。", "Zhècì kǎoshì wǒ zuò cuò de bǐ shàngcì shǎo.", "Lần thi này tôi làm sai ít hơn lần trước."], "10|题": ["这道题我不会做，生词太多了。", "Zhè dào tí wǒ bú huì zuò, shēngcí tài duō le.", "Câu này tôi không làm được, nhiều từ mới quá."], "10|还是": ["往左边走还是往右边走？", "Wǎngzuǒbiān zǒu háishi wǎngyòubiān zǒu?", "Đi bên trái hay đi bên phải?"], "10|考": ["他考上了北京大学。", "Tā kǎoshàng le Běijīng Dàxué.", "Anh ấy đã thi đỗ Đại học Bắc Kinh."], "10|快要": ["快要考试了，你复习好了吗？", "Kuàiyào kǎoshì le, nǐ fùxí hǎo le ma?", "Sắp thi rồi, bạn ôn tập xong chưa?"], "11|头": ["你头上有什么呢？", "Nǐ tóushàng yǒu shénme ne?", "Trên đầu bạn có gì thế?"], "11|疼": ["我头有点儿疼。", "Wǒ tóu yǒudiǎnr téng.", "Tôi hơi đau đầu."], "11|经常": ["她经常来晚。", "Tā jīngcháng lái wǎn.", "Cô ấy thường xuyên đến muộn."], "11|动": ["医生说不能动，要这样躺着。", "Yīshēng shuō bù néng dòng, yào zhèyàng tǎng zhe.", "Bác sĩ nói không được cử động, phải nằm như thế này."], "11|着": ["你在这儿坐着吧。", "Nǐ zài zhèr zuò zhe ba.", "Bạn cứ ngồi ở đây nhé."], "11|路上": ["现在是上班时间，路上车很多。", "Xiànzài shì shàngbānshíjiān, lùshangchē hěnduō.", "Bây giờ là giờ đi làm, xe ở trên đường rất nhiều ."], "11|慢": ["路上下了大雪，你开车开慢点儿。", "Lùshang xià le dàxuě, nǐ kāichē kāi màndiǎnr.", "Đường có tuyết rơi dày, bạn lái xe chậm một chút."], "11|进": ["快进去吧，他们都在里面等着呢。", "Kuàijìnqù ba, tāmen dōu zài lǐmiàn děng zhe ne.", "Mau vào đi, mọi người đều đang đợi ở bên trong."], "11|药": ["吃完药就休息吧。", "Chī wán yào jiù xiūxi ba.", "Uống thuốc xong thì nghỉ ngơi đi."], "11|身体": ["你身体好多了吗？", "Nǐ shēntǐ hǎoduō le ma?", "Sức khỏe của bạn đã đỡ nhiều chưa?"], "11|时": ["你来时，他在睡觉呢。", "Nǐ láishí, tā zài shuìjiào ne.", "Lúc bạn đến, anh ấy đang ngủ."], "11|最": ["我最喜欢吃越南菜。", "Wǒ zuì xǐhuan chī yuènán cài.", "Tôi thích ăn món Việt Nam nhất."], "12|事情": ["这件事情你先别跟他们说，等我想好了再告诉他们。", "Zhè jiàn shìqing nǐ xiān bié gēn tāmen shuō, děng wǒ xiǎng hǎo le zài gàosu tāmen.", "Chuyện này bạn tạm thời đừng nói với họ, đợi tôi nghĩ kỹ rồi sẽ nói."], "12|晴": ["今天是晴天，天气很好，我们一起去公园运动运动吧。", "Jīntiān shì qíngtiān, tiānqì hěn hǎo, wǒmen yìqǐ qù gōngyuán yùndòng yùndòng ba.", "Hôm nay trời nắng, thời tiết rất đẹp, chúng ta cùng ra công viên vận động một chút đi."], "12|正": ["外面正下着大雪，特别冷，你出去的时候多穿点儿衣服。", "Wàimiàn zhèng xià zhe dàxuě, tèbié lěng, nǐ chūqù de shíhou duō chuān diǎnr yīfu.", "Bên ngoài đang có tuyết rơi dày, rất lạnh, khi ra ngoài bạn mặc thêm áo nhé."], "12|外面": ["下课了，孩子们都跑到外面去玩儿了，玩得很高兴。", "Xiàkè le, háizi men dōu pǎo dào wàimiàn qù wánr le, wán de hěn gāoxìng.", "Tan học rồi, bọn trẻ đều chạy ra ngoài chơi, chơi rất vui."], "12|阴": ["今天是阴天，好像要下雨了，我不想出去了。", "Jīntiān shì yīntiān, hǎoxiàng yào xiàyǔ le, wǒ bù xiǎng chūqù le.", "Hôm nay trời âm u, hình như sắp mưa rồi, tôi không muốn ra ngoài nữa."], "12|从小": ["她从小就喜欢游泳，现在比我游得快多了。", "Tā cóngxiǎo jiù xǐhuan yóuyǒng, xiànzài bǐ wǒ yóu de kuài duō le.", "Cô ấy thích bơi từ nhỏ, bây giờ bơi nhanh hơn tôi nhiều."], "12|地铁": ["路上车太多了，我坐地铁过去找你吧，地铁比出租车快。", "Lùshangchē tài duō le, wǒ zuòdìtiě guoqù zhǎo nǐ ba, dìtiě bǐ chūzūchē kuài.", "Đường đông xe quá, tôi đi tàu điện ngầm qua tìm bạn nhé, tàu điện ngầm nhanh hơn taxi."], "12|楼": ["楼下那个穿红衣服的人是我姐姐，她在等我。", "Lóuxià nàge chuān hóngyīfú de rén shì wǒ jiějie, tā zài děng wǒ.", "Người mặc áo đỏ ở dưới lầu là chị gái tôi, chị ấy đang đợi tôi."], "12|站": ["我已经到车站了，就在门口，你看见我了吗？", "Wǒ yǐjīng dào chēzhàn le, jiù zài ménkǒu, nǐ kànjiàn wǒ le ma?", "Tôi đến bến xe rồi, đang đứng ngay ở cổng, bạn thấy tôi chưa?"], "12|小时候": ["小时候的事情她都忘了，只记得常常跟哥哥一起玩儿。", "Xiǎoshíhòu de shìqing tā dōu wàng le, zhǐ jìde chángcháng gēn gēge yìqǐ wánr.", "Chuyện hồi nhỏ cô ấy quên hết rồi, chỉ nhớ là hay chơi cùng anh trai."], "12|好": ["今天天气好热啊，我不想出去了，就在家休息吧。", "Jīntiān tiānqì hǎo rè a, wǒ bù xiǎng chūqù le, jiù zàijiā xiūxi ba.", "Hôm nay trời nóng quá, tôi không muốn ra ngoài nữa, ở nhà nghỉ thôi."], "13|新年": ["什么时候回老家过新年？", "Shénme shíhou huílǎojiā guo xīnnián?", "Khi nào bạn về quê đón năm mới?"], "13|教": ["她教我英语。", "Tā jiào wǒ yīngyǔ.", "Cô ấy dạy tôi tiếng Anh."], "13|花": ["她喜欢花，送给她花吧。", "Tā xǐhuan huā, sònggěi tā huā ba.", "Cô ấy thích hoa, tặng hoa cho cô ấy đi."], "13|希望": ["我希望全家都健健康康。", "Wǒ xīwàng quánjiā dōu jiànjiànkāngkāng.", "Tôi mong cả nhà đều khỏe mạnh."], "13|上面": ["桌子上面是什么呢？", "Zhuōzi shangmiàn shì shénme ne?", "Trên bàn là cái gì vậy?"], "13|洗手间": ["旁边是洗手间吗？", "Pángbiān shì xǐshǒujiān ma?", "Bên cạnh là nhà vệ sinh phải không?"], "13|里面": ["里面是一只小猫。", "Lǐmiàn shì yìzhī xiǎomāo.", "Bên trong là một chú mèo con."], "13|笔": ["“日”有四笔。", "“Rì” yǒu sìbǐ.", "Chữ “日” có bốn nét."], "13|可能": ["下午可能下雨，出去带伞吧。", "Xiàwǔ kěnéng xiàyǔ, chūqù dài sǎn ba.", "Chiều nay có lẽ sẽ mưa, ra ngoài nhớ mang ô."], "13|上网": ["我常上网看电影。", "Wǒ cháng shàngwǎng kàn diànyǐng.", "Tôi thường lên mạng xem phim."], "13|那样": ["吃中国菜吧，那样他也可以吃他老家的菜。", "Chī Zhōngguó cài ba, nàyàng tā yě kěyǐ chī tā lǎojiā de cài.", "Ăn món Trung Quốc đi, như vậy anh ấy cũng được ăn món quê nhà."], "13|告诉": ["别告诉他这件事。", "Bié gàosu tā zhè jiàn shì.", "Đừng nói cho anh ấy biết chuyện này."], "13|班": ["她是我们班的学生。", "Tā shì wǒmen bān de xuésheng.", "Cô ấy là học sinh lớp chúng tôi."], "14|站": ["我站在你家门前了，你快点儿。", "Wǒ zhàn zài nǐ jiā ménqián le, nǐ kuàidiǎnr.", "Tôi đang đứng trước cửa nhà bạn rồi, bạn nhanh lên nhé."], "14|包": ["他手里拿着一个黑色的包。", "Tā shǒu li ná zhe yí gè hēisè de bāo.", "Trên tay anh ấy cầm một chiếc túi màu đen."], "14|过年": ["我们一起过年，过得很开心。", "Wǒmen yìqǐ guonián, guò de hěn kāixīn.", "Chúng tôi cùng nhau đón Tết, Tết năm nay rất vui."], "14|没意思": ["这个电影真没意思。", "Zhège diànyǐng zhēn méiyìsi.", "Bộ phim này thật là chán."], "14|位": ["介绍一下，这位是我的汉语老师。", "Jièshào yíxià, zhè wèi shì wǒ de hànyǔ lǎoshī.", "Xin giới thiệu, vị này là thầy giáo tiếng Trung của tôi."], "14|前面": ["前面那位先生就是王医生。", "Qiánmiàn nà wèi xiānsheng jiùshì wáng yīshēng.", "Vị tiên sinh phía trước chính là bác sĩ Vương."], "14|房子": ["你住的房子真不错。", "Nǐ zhù de fángzi zhēn búcuò.", "Căn nhà bạn ở thật không tệ."], "14|小孩儿": ["他们家的小孩儿很可爱。", "Tāmen jiā de xiǎoháir hěn kěài.", "Con nhà họ rất đáng yêu."], "14|女孩儿": ["他们家有个女孩儿，她也学中文。", "Tāmen jiā yǒu gè nǚháir, tā yě xué Zhōngwén.", "Nhà họ có một bé gái, cô bé cũng học tiếng Trung."], "14|姓": ["请问，您贵姓？", "Qǐngwèn, nín guìxìng?", "Xin hỏi, ngài họ gì ạ?"], "14|眼睛": ["他们的眼睛都很漂亮。", "Tāmen de yǎnjing dōu hěn piàoliang.", "Mắt của họ đều rất đẹp."], "14|跳舞": ["她从小就学跳舞了。", "Tā cóngxiǎo jiùxué tiàowǔ le.", "Cô ấy học múa từ nhỏ."], "15|姓名": ["考试就要开始了，请大家写上姓名。", "Kǎoshì jiùyào kāishǐ le, qǐng dàjiā xiě shàng xìngmíng.", "Bài thi sắp bắt đầu, mời các em viết họ tên vào."], "15|出国": ["我出国后，经常给家里打电话。", "Wǒ chūguó hòu, jīngcháng gěi jiālǐ dǎ diànhuà.", "Sau khi ra nước ngoài, tôi thường gọi điện về nhà."], "15|门票": ["我买了两张门票。", "Wǒ mǎi le liǎngzhāng ménpiào.", "Tôi đã mua hai tấm vé vào cửa."], "15|高中": ["我是高中生。", "Wǒ shì gāozhōngshēng.", "Tôi là học sinh cấp 3."], "15|出门": ["你什么时候出门？", "Nǐ shénme shíhou chūmén?", "Khi nào bạn ra khỏi nhà?"], "15|路": ["从这儿到学校，走路要十分钟。", "Cóng zhèr dào xuéxiào, zǒulù yào shífēnzhōng.", "Từ đây đến trường, đi bộ mất mười phút."], "15|颐和园": ["我已经在网上买好颐和园的门票了。", "Wǒ yǐjīng zài wǎngshang mǎihǎo Yíhé Yuán de ménpiào le.", "Tôi đã mua sẵn vé vào cửa Di Hòa Viên trên mạng rồi."], "15|机场": ["我去机场接朋友。", "Wǒ qù jīchǎng jiē péngyou.", "Tôi ra sân bay đón bạn."], "15|机票": ["我买了一张去上海的机票。", "Wǒ mǎi le yìzhāng qù shànghǎi de jīpiào.", "Tôi đã mua một vé máy bay đi Thượng Hải."], "15|飞": ["小鸟飞走了。", "Xiǎoniǎo fēi zǒu le.", "Chú chim nhỏ bay đi rồi."], "15|好像": ["她好像生病了。", "Tā hǎoxiàng shēngbìng le.", "Hình như cô ấy bị ốm rồi."], "15|鸟": ["天上有一只鸟。", "Tiānshàng yǒu yìzhī niǎo.", "Trên trời có một con chim."]};
+
+/* ==================== TIỆN ÍCH ==================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const xao=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* thanh chọn bài dùng chung */
+function napChip(el, coTatCa, mac, khiChon, nguon){
+  el.innerHTML='';
+  const ds = Object.keys(nguon || DATA);
+  const tao=(gt,nhan,phu)=>{
+    const b=document.createElement('button');
+    b.className='chip'+(gt===mac?' on':''); b.dataset.gt=gt;
+    b.innerHTML=nhan+(phu?'<small>'+phu+'</small>':'');
+    b.onclick=()=>{[...el.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');khiChon(gt)};
+    el.appendChild(b);
+  };
+  ds.forEach(k=>tao(k,'Bài '+k, DATA[k].ten.split('· ')[1]));
+  if(coTatCa) tao('all','Tất cả',Object.keys(DATA).length+' bài');
+}
+
+/* Phát âm bằng giọng tiếng Trung của trình duyệt */
+let giong=null;
+function timGiong(){
+  const v=speechSynthesis.getVoices();
+  giong=v.find(x=>/zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null;
+}
+if('speechSynthesis' in window){timGiong();speechSynthesis.onvoiceschanged=timGiong}
+
+function noi(text,toc,xong){
+  if(!('speechSynthesis' in window)){alert('Trình duyệt không hỗ trợ phát âm. Bạn thử mở bằng Chrome / Edge nhé!');return}
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='zh-CN'; u.rate=toc; u.pitch=1; u.volume=1;
+  if(giong)u.voice=giong;
+  if(xong)u.onend=xong;
+  speechSynthesis.speak(u);
+}
+/* đọc rõ ràng, lặp lại 2 lần */
+function docHaiLan(text,cham){
+  speechSynthesis.cancel();
+  const toc = cham?0.45:0.7;
+  noi(text,toc,()=>setTimeout(()=>noi(text,toc),700));
+}
+function docMot(text,cham){
+  speechSynthesis.cancel();
+  noi(text,cham?0.45:0.75);
+}
+
+/* ==================== TABS ==================== */
+$$('.tab').forEach(b=>b.onclick=()=>{
+  speechSynthesis.cancel();
+  $$('.tab').forEach(x=>x.classList.remove('on'));
+  $$('.panel').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); $('#'+b.dataset.p).classList.add('on');
+});
+
+/* ==================== 1. THẺ GHI NHỚ ==================== */
+let dsThe=[], vt=0, buts=[], chieu='han';
+napChip($('#chipFlash'),true,'1',b=>{taiThe(b)});
+$('#tron').onclick=()=>{dsThe=xao(dsThe);vt=0;veThe()};
+$('#doiChieu').onclick=()=>{
+  chieu = chieu==='han' ? 'viet' : 'han';
+  $('#doiChieu').textContent = chieu==='han' ? '🔁 Mặt trước: 汉字' : '🔁 Mặt trước: Tiếng Việt';
+  veThe();
+};
+$('#lat').onclick=e=>{e.stopPropagation();latThe()};
+$('#the').onclick=latThe;
+$('#truoc').onclick=()=>{vt=(vt-1+dsThe.length)%dsThe.length;veThe()};
+$('#sau').onclick=()=>{vt=(vt+1)%dsThe.length;veThe()};
+document.addEventListener('keydown',e=>{
+  if(!$('#flash').classList.contains('on'))return;
+  if(e.key==='ArrowLeft')$('#truoc').click();
+  if(e.key==='ArrowRight')$('#sau').click();
+  if(e.key===' '){e.preventDefault();latThe()}
+});
+function layTu(bai){
+  if(bai==='all'){let r=[];for(const k in DATA)DATA[k].tu.forEach(t=>r.push({...t,bai:k}));return r}
+  return DATA[bai].tu.map(t=>({...t,bai:bai}));
+}
+function latThe(){
+  const t=$('#the'); t.classList.toggle('lat');
+  if(t.classList.contains('lat')) setTimeout(veNet,180);
+}
+function taiThe(bai){
+  dsThe=layTu(bai); vt=0;
+  $('#tenFlash').textContent = bai==='all' ? 'Tất cả '+Object.keys(DATA).length+' bài · '+dsThe.length+' từ' : DATA[bai].ten+' · '+dsThe.length+' từ';
+  veThe();
+}
+function veThe(){
+  const t=dsThe[vt];
+  $('#the').classList.remove('lat');
+  const ct=$('#chuTruoc'), ms=document.querySelector('.mat-sau');
+  if(chieu==='han'){
+    ct.textContent=t.h; ct.className='chu han';
+    ms.classList.remove('viet-mode');
+    $('#nghia').style.display='';
+    $('#nghia').textContent=t.n;
+  }else{
+    ct.textContent=t.n; ct.className='chu viet';
+    ms.classList.add('viet-mode');
+    $('#nghia').style.display='none';
+  }
+  $('#chuSau').textContent=t.h;
+  $('#pinyin').textContent=t.p;
+  veViDu(t);
+  $('#loai').textContent=t.l?'( '+t.l+' )':'';
+  $('#badgeBai').textContent='Bài '+t.bai;
+  $('#demThe').textContent=(vt+1)+' / '+dsThe.length;
+  $('#thanhTien').style.width=((vt+1)/dsThe.length*100)+'%';
+  $('#netKhung').innerHTML=''; $('#netKhung').dataset.chu=''; buts=[];
+}
+function veViDu(t){
+  const vd = VD[t.bai+'|'+t.h];
+  const box=$('#vidu');
+  if(!vd){box.style.display='none';return}
+  box.style.display='';
+  box.innerHTML='<div class="nhan">📝 Câu ví dụ · bấm để nghe</div>'+
+    '<div class="vd-py">'+vd[1]+'</div>'+
+    '<div class="vd-zh">'+vd[0]+'</div>'+
+    '<div class="vd-vi">🇻🇳 '+vd[2]+'</div>';
+  box.onclick=e=>{e.stopPropagation();docMot(vd[0],false)};
+}
+function veNet(){
+  const box=$('#netKhung');
+  if(box.dataset.chu===dsThe[vt].h) return;
+  box.dataset.chu=dsThe[vt].h; box.innerHTML=''; buts=[];
+  if(typeof HanziWriter==='undefined'){
+    box.innerHTML='<div style="font-size:12px;color:#999;padding:8px">Cần kết nối Internet để hiện nét chữ ✍️</div>';
+    box.dataset.chu=''; return;
+  }
+  const co = window.innerWidth<620?132:168;
+  [...dsThe[vt].h].forEach(c=>{
+    if(!/[\u4e00-\u9fff]/.test(c))return;
+    const d=document.createElement('div'); d.className='o-net'; box.appendChild(d);
+    try{
+      const w=HanziWriter.create(d,c,{
+        width:co,height:co,padding:5,strokeColor:'#C8102E',radicalColor:'#E8394F',
+        outlineColor:'#EFE1BA',showOutline:true,strokeAnimationSpeed:0.9,delayBetweenStrokes:200,
+        showCharacter:false
+      });
+      buts.push(w); w.animateCharacter();
+    }catch(e){}
+  });
+}
+$('#ntNet').onclick=e=>{e.stopPropagation();buts.forEach((w,i)=>setTimeout(()=>w.animateCharacter(),i*700))};
+$('#ntDoc').onclick=e=>{e.stopPropagation();docHaiLan(dsThe[vt].h,false)};
+$('#ntCham').onclick=e=>{e.stopPropagation();docHaiLan(dsThe[vt].h,true)};
+taiThe('1');
+
+/* ==================== 2. NGHE & VIẾT ==================== */
+let dsNghe=[], vtN=0, daCham=false, soDung=0, soSai=0;
+napChip($('#chipNghe'),true,'1',b=>taiNghe(b));
+let baiNghe='1';
+
+function chuanPy(t){
+  return (t||'').toLowerCase()
+    .replace(/ü|ǖ|ǘ|ǚ|ǜ/g,'v')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-z0-9]/g,'');
+}
+function taiNghe(bai){
+  if(bai) baiNghe=bai;
+  dsNghe=xao(layTu(baiNghe));
+  $('#tenNghe').textContent = baiNghe==='all' ? 'Tất cả '+Object.keys(DATA).length+' bài · '+dsNghe.length+' từ' : DATA[baiNghe].ten+' · '+dsNghe.length+' từ';
+  vtN=0; soDung=0; soSai=0; capNhatDiem(); veNghe();
+}
+function veNghe(){
+  daCham=false;
+  $('#inHan').value=''; $('#inPy').value='';
+  ['#inHan','#inPy'].forEach(x=>$(x).classList.remove('dung','sai'));
+  $('#ngheKq').textContent=''; $('#ngheKq').className='ket-qua';
+  $('#ngheGoiY').textContent='';
+  $('#ngheDem').textContent=(vtN+1)+' / '+dsNghe.length;
+  $('#ngheThanh').style.width=((vtN+1)/dsNghe.length*100)+'%';
+  phatAm(false);
+  setTimeout(()=>$('#inHan').focus(),150);
+}
+function phatAm(cham){
+  const l=$('#ngheLoa');
+  l.classList.remove('keu'); void l.offsetWidth; l.classList.add('keu');
+  docHaiLan(dsNghe[vtN].h,cham);
+}
+function capNhatDiem(){
+  $('#ngheDiem').innerHTML='✅ Đúng: '+soDung+' &nbsp;·&nbsp; ❌ Sai: '+soSai;
+}
+function chamNghe(){
+  if(daCham) return;
+  const t=dsNghe[vtN], oH=$('#inHan'), oP=$('#inPy');
+  const okH = oH.value.trim()===t.h;
+  const okP = t.p.split('/').map(chuanPy).includes(chuanPy(oP.value));
+  oH.classList.toggle('dung',okH); oH.classList.toggle('sai',!okH);
+  oP.classList.toggle('dung',okP); oP.classList.toggle('sai',!okP);
+  const kq=$('#ngheKq');
+  if(okH&&okP){
+    soDung++; kq.className='ket-qua ok';
+    kq.innerHTML='🎉 Chính xác! <span class="han">'+t.h+'</span> — '+t.p+' — '+t.n;
+  }else{
+    soSai++; kq.className='ket-qua no';
+    kq.innerHTML='❌ Đáp án đúng: <span class="han">'+t.h+'</span> — <b>'+t.p+'</b> — '+t.n;
+  }
+  capNhatDiem(); daCham=true;
+}
+function tiepTu(){ vtN=(vtN+1)%dsNghe.length; veNghe(); }
+$('#ngheTron').onclick=()=>taiNghe();
+$('#ngheLoa').onclick=()=>phatAm(false);
+$('#ngheCham').onclick=()=>phatAm(true);
+$('#ngheGoi').onclick=()=>{
+  const t=dsNghe[vtN];
+  $('#ngheGoiY').textContent='🇻🇳 '+t.n+(t.l?'  ('+t.l+')':'')+'  ·  '+[...t.h].length+' chữ';
+};
+$('#ngheKt').onclick=chamNghe;
+$('#ngheTiep').onclick=tiepTu;
+$('#ngheDa').onclick=()=>{
+  const t=dsNghe[vtN];
+  $('#inHan').value=t.h; $('#inPy').value=t.p;
+  $('#ngheKq').className='ket-qua no';
+  $('#ngheKq').innerHTML='👁️ Đáp án: <span class="han">'+t.h+'</span> — <b>'+t.p+'</b> — '+t.n;
+  daCham=true;
+};
+['#inHan','#inPy'].forEach(x=>$(x).addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault(); daCham?tiepTu():chamNghe();}
+}));
+taiNghe('1');
+
+/* ==================== 3. HỘI THOẠI BÀI KHOÁ ==================== */
+napChip($('#chipHt'),false,'1',b=>veHt(b),HT);
+let dangDoc=null;
+
+function veHt(bai){
+  speechSynthesis.cancel();
+  $('#tenHt').textContent=DATA[bai].ten;
+  const box=$('#dsHt'); box.innerHTML='';
+  HT[bai].forEach((d,i)=>{
+    const card=document.createElement('div'); card.className='ht';
+    card.innerHTML=`
+      <h3>💬 ${d.ten}</h3>
+      <div class="mo-ta">${d.mo?'📖 '+d.mo+' · ':''}Bấm vào từng câu để nghe · ${d.loi.length} câu</div>
+      <div class="ht-nut">
+        <button class="btn chinh" data-a="all">▶ Nghe cả đoạn</button>
+        <button class="btn" data-a="slow">🐢 Nghe chậm cả đoạn</button>
+      </div>
+      <div class="cac-dong"></div>
+      <div class="ghi-am">
+        <button class="btn" data-a="rec">🎙️ Ghi âm giọng của bạn</button>
+        <span class="tt">Đọc theo rồi nghe lại để so sánh</span>
+      </div>`;
+    const cd=card.querySelector('.cac-dong');
+    d.loi.forEach(([vai,zh,py,vi])=>{
+      const r=document.createElement('div'); r.className='dong';
+      r.innerHTML=`<div class="vai"><span class="han">${vai}</span></div>
+        <div class="loi"><div class="py">${py}</div>
+        <div class="zh han">${zh}</div><div class="vi">🇻🇳 ${vi}</div></div>`;
+      r.onclick=()=>{
+        speechSynthesis.cancel();
+        $$('.dong').forEach(x=>x.classList.remove('dang'));
+        r.classList.add('dang');
+        noi(zh,0.7,()=>r.classList.remove('dang'));
+      };
+      cd.appendChild(r);
+    });
+    card.querySelector('[data-a="all"]').onclick=()=>docCaDoan(cd,d.loi,0.7);
+    card.querySelector('[data-a="slow"]').onclick=()=>docCaDoan(cd,d.loi,0.45);
+    lapGhiAm(card);
+    box.appendChild(card);
+  });
+}
+function docCaDoan(cd,loi,toc){
+  speechSynthesis.cancel();
+  $$('.dong').forEach(x=>x.classList.remove('dang'));
+  let i=0;
+  const chay=()=>{
+    if(i>=loi.length){$$('.dong').forEach(x=>x.classList.remove('dang'));return}
+    const r=cd.children[i];
+    $$('.dong').forEach(x=>x.classList.remove('dang'));
+    r.classList.add('dang');
+    noi(loi[i][1],toc,()=>{i++;setTimeout(chay,600)});
+  };
+  chay();
+}
+$('#dungHet').onclick=()=>{speechSynthesis.cancel();$$('.dong').forEach(x=>x.classList.remove('dang'))};
+$('#anPy').onclick=e=>{
+  const on=$('#dsHt').classList.toggle('an-py');
+  e.target.textContent = on?'👁️ Hiện phiên âm':'👁️ Ẩn phiên âm';
+};
+$('#anVi').onclick=e=>{
+  const on=$('#dsHt').classList.toggle('an-vi');
+  e.target.textContent = on?'🇻🇳 Hiện nghĩa tiếng Việt':'🇻🇳 Ẩn nghĩa tiếng Việt';
+};
+
+/* ---- ghi âm giọng người học ---- */
+function lapGhiAm(card){
+  const nut=card.querySelector('[data-a="rec"]');
+  const tt=card.querySelector('.ghi-am .tt');
+  let rec=null, mieng=[];
+  nut.onclick=async()=>{
+    if(rec && rec.state==='recording'){ rec.stop(); return; }
+    if(!navigator.mediaDevices||!window.MediaRecorder){
+      tt.textContent='Trình duyệt không hỗ trợ ghi âm.'; return;
+    }
+    try{
+      const st=await navigator.mediaDevices.getUserMedia({audio:true});
+      rec=new MediaRecorder(st); mieng=[];
+      rec.ondataavailable=e=>mieng.push(e.data);
+      rec.onstop=()=>{
+        st.getTracks().forEach(t=>t.stop());
+        const blob=new Blob(mieng,{type:rec.mimeType||'audio/webm'});
+        const url=URL.createObjectURL(blob);
+        card.querySelectorAll('.ghi-am audio,.ghi-am a.tai').forEach(x=>x.remove());
+        const au=document.createElement('audio'); au.controls=true; au.src=url;
+        const a=document.createElement('a'); a.className='btn tai'; a.textContent='⬇️ Lưu file';
+        a.href=url; a.download='ghiam-hoithoai.webm';
+        card.querySelector('.ghi-am').append(au,a);
+        nut.textContent='🎙️ Ghi âm lại'; tt.textContent='Nghe lại bản ghi của bạn:';
+      };
+      rec.start();
+      nut.textContent='⏹ Dừng ghi';
+      tt.innerHTML='<span class="dot"></span>Đang ghi âm…';
+    }catch(err){ tt.textContent='Chưa được cấp quyền micro.'; }
+  };
+}
+veHt('1');
+</script>
+</body>
+</html>
